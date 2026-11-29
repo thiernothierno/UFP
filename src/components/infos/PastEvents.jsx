@@ -79,6 +79,7 @@ import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
 import "./pastEvents.css";
 import pastEvents from "../../data/pastEvents";
+import { useLanguage } from "../context/LanguageContext";
 
 const formatEventDate = (date) =>
   new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
@@ -158,6 +159,7 @@ const PastEvents = () => {
   const { state } = useLocation();
   const isMemberView = state?.memberView === true;
   const [isHeaderCompact, setIsHeaderCompact] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isMemberView) return undefined;
@@ -203,12 +205,9 @@ const PastEvents = () => {
         >
           {/* <p className="past-events-eyebrow">MEMORIES THAT MOVE US FORWARD</p> */}
           {/* <h2 id="past-events-title">Past Events</h2> */}
-          <h3 className="past-events-text">
-            Explore Events, Gatherings, Conversations, And Moments That Have
-            Brought Our Community Together.
-          </h3>
+          <h3 className="past-events-text">{t.past_event.title}</h3>
         </section>
-        <p>Select a year to see events</p>
+        <p>{t.past_event.year_selection}</p>
         {years.length > 0 ? (
           <div className="past-events-layout">
             <aside className="past-events-year-panel">

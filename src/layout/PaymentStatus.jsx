@@ -6,6 +6,8 @@ import PaymentTrackingPage from "../components/payments/PaymentTrackingPage";
 import { can } from "../data/userPermission";
 import { useMember } from "../components/member-home-page/MemberContext";
 import supabase from "../lib/supabase";
+import { useLanguage } from "../components/context/LanguageContext";
+
 import "./paymentStatus.css";
 
 const paymentMonths = [
@@ -134,6 +136,8 @@ const mapInfractionRecord = (record) => ({
 });
 
 const PaymentStatus = () => {
+  const { t } = useLanguage();
+
   const member = useMember();
   const canEditPayments = can(member.role, "edit", "monthly-payments");
   const canEditInfractions = can(member.role, "edit", "infractions");
@@ -500,9 +504,9 @@ const PaymentStatus = () => {
 
   return (
     <div className="payment-status-container">
-      <h2 className="payment-title">Member Records</h2>
+      <h2 className="payment-title">{t.member_payments.title}</h2>
 
-      <label htmlFor="payment-year">Select Year: </label>
+      <label htmlFor="payment-year">{t.member_payments.select_year}</label>
       <select
         id="payment-year"
         value={selectedYear}
@@ -522,9 +526,15 @@ const PaymentStatus = () => {
       </select>
 
       <hr />
-      <button onClick={() => setActivePage("payments")}>Payments</button>
-      <button onClick={() => setActivePage("infractions")}>Infractions</button>
-      <button onClick={() => setActivePage("summary")}>Summary</button>
+      <button onClick={() => setActivePage("payments")}>
+        {t.member_payments.payment}
+      </button>
+      <button onClick={() => setActivePage("infractions")}>
+        {t.member_payments.infraction}
+      </button>
+      <button onClick={() => setActivePage("summary")}>
+        {t.member_payments.summary}
+      </button>
       <hr />
 
       {activePage === "payments" && (

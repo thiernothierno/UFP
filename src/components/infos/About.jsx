@@ -2,10 +2,12 @@ import { useLocation } from "react-router-dom";
 import "./about.css";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
+import { useLanguage } from "../context/LanguageContext";
 
 const About = () => {
   const { state } = useLocation();
   const isMemberView = state?.memberView === true;
+  const { t } = useLanguage();
 
   return (
     <div className="page-container">
@@ -16,7 +18,7 @@ const About = () => {
         {/* website content goes here */}
         <div className="about-grid">
           <div className="about-item">
-            <h2>The Story</h2>
+            <h2>{t.about_page.the_story}</h2>
             <div className="about-item-content">
               <p>
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
@@ -57,7 +59,7 @@ const About = () => {
             </div>
           </div>
           <div className="about-item">
-            <h2>Who We Are</h2>
+            <h2>{t.about_page.who_we_are}</h2>
             <div className="about-item-content">
               <p>
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
@@ -89,7 +91,7 @@ const About = () => {
           </div>
 
           <div className="about-item">
-            <h2>What We Do</h2>
+            <h2>{t.about_page.what_we_do}</h2>
             <div className="about-item-content">
               <p>
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
@@ -105,7 +107,7 @@ const About = () => {
           </div>
 
           <div className="about-item">
-            <h2>Our Mission</h2>
+            <h2>{t.about_page.our_mission}</h2>
             <div className="about-item-content">
               <p>
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.

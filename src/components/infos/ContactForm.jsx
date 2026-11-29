@@ -1,5 +1,6 @@
 import { useState } from "react";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 
 const initialInputs = {
   first_name: "",
@@ -14,6 +15,7 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { t } = useLanguage();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -55,57 +57,57 @@ const ContactForm = () => {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
-      <label htmlFor="contact-first-name">First Name</label>
+      <label htmlFor="contact-first-name">{t.contact_page.first_name}</label>
       <input
         id="contact-first-name"
         type="text"
         name="first_name"
         value={inputs.first_name}
         onChange={handleChange}
-        placeholder="First name"
+        placeholder={t.contact_page.first_name_placeholder}
         maxLength="100"
         required
       />
-      <label htmlFor="contact-last-name">Last Name</label>
+      <label htmlFor="contact-last-name">{t.contact_page.last_name}</label>
       <input
         id="contact-last-name"
         type="text"
         name="last_name"
         value={inputs.last_name}
         onChange={handleChange}
-        placeholder="Last name"
+        placeholder={t.contact_page.last_name_placeholder}
         maxLength="100"
         required
       />
-      <label htmlFor="contact-email">Email</label>
+      <label htmlFor="contact-email">{t.contact_page.email}</label>
       <input
         id="contact-email"
         type="email"
         name="email"
         value={inputs.email}
         onChange={handleChange}
-        placeholder="Email"
+        placeholder={t.contact_page.email_placeholder}
         maxLength="320"
         required
       />
-      <label htmlFor="contact-phone">Phone</label>
+      <label htmlFor="contact-phone">{t.contact_page.phone}</label>
       <input
         id="contact-phone"
         type="tel"
         name="phone"
         value={inputs.phone}
         onChange={handleChange}
-        placeholder="Phone number"
+        placeholder={t.contact_page.phone_placeholder}
         maxLength="30"
         required
       />
-      <label htmlFor="contact-message">Message</label>
+      <label htmlFor="contact-message">{t.contact_page.message}</label>
       <textarea
         id="contact-message"
         name="message"
         value={inputs.message}
         onChange={handleChange}
-        placeholder="Message"
+        placeholder={t.contact_page.message_placeholder}
         maxLength="5000"
         required
       />
@@ -121,7 +123,7 @@ const ContactForm = () => {
 
       <div className="contact-form-buttons">
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Sending..." : "Submit"}
+          {isSubmitting ? "Sending..." : t.contact_page.submit}
         </button>
       </div>
     </form>

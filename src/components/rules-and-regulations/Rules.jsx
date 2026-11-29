@@ -4,6 +4,7 @@ import RegulationRules from "./RegulationRules";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 import "./rules.css";
 
 const normalizeRule = (rule) => ({
@@ -13,6 +14,8 @@ const normalizeRule = (rule) => ({
 });
 
 const Rules = () => {
+  const { t } = useLanguage();
+
   const member = useMember();
   const canAddRules = can(member.role, "add", "rules");
   const canEditRules = can(member.role, "edit", "rules");
@@ -86,7 +89,9 @@ const Rules = () => {
           .filter((rule) => rule.category === ruleData.category)
           .reduce((highest, rule) => {
             const number = Number(rule.ruleNumber.split("-")[1]);
-            return Number.isFinite(number) ? Math.max(highest, number) : highest;
+            return Number.isFinite(number)
+              ? Math.max(highest, number)
+              : highest;
           }, 0);
         const ruleNumber = `${prefix}-${String(highestNumber + 1).padStart(3, "0")}`;
 
@@ -148,7 +153,9 @@ const Rules = () => {
         return false;
       }
 
-      setRules((previousRules) => previousRules.filter((rule) => rule.id !== id));
+      setRules((previousRules) =>
+        previousRules.filter((rule) => rule.id !== id),
+      );
       return true;
     } catch (error) {
       setDeleteError(
@@ -195,8 +202,8 @@ const Rules = () => {
 
   return (
     <div className="rules-container">
-      <h2>Rules &amp; Regulations</h2>
-      <p>Select a category to view its rules.</p>
+      <h2>{t.all_rules.rules_and_regulation.title}</h2>
+      <p>{t.all_rules.rules_and_regulation.description}</p>
       {isLoading && <p role="status">Loading rules...</p>}
       {loadError && <p role="alert">Could not load rules: {loadError}</p>}
 
@@ -205,14 +212,14 @@ const Rules = () => {
           className="rules-category"
           onClick={() => setActiveCategory("social")}
         >
-          Social Rules
+          {t.all_rules.rules_and_regulation.title_social}
         </button>
 
         <button
           className="rules-category"
           onClick={() => setActiveCategory("regulation")}
         >
-          Regulations
+          {t.all_rules.rules_and_regulation.title_regulations}
         </button>
       </div>
     </div>

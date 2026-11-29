@@ -3,6 +3,7 @@ import "./home.css";
 import { Link } from "react-router-dom";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
+import { useLanguage } from "../context/LanguageContext";
 
 const workImages = [
   {
@@ -20,6 +21,8 @@ const workImages = [
 ];
 
 const Home = () => {
+  const { t } = useLanguage();
+
   const [imageIndex, setImageIndex] = useState(() =>
     Math.floor(Math.random() * workImages.length),
   );
@@ -62,10 +65,10 @@ const Home = () => {
                 to="/member-login"
                 className="home-button home-button--member"
               >
-                Member Login
+                {t.home_page.member_login}
               </Link>
               <Link to="/contact" className="home-button home-button--join">
-                Join Us
+                {t.home_page.join_us}
               </Link>
             </div>
           </section>

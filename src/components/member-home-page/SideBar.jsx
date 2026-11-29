@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 import "./sideBar.css";
 
 const navigationItems = [
@@ -47,6 +48,7 @@ const SideBar = ({ member }) => {
   const [expandedItems, setExpandedItems] = useState(() => new Set());
   const [signOutError, setSignOutError] = useState("");
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const { t } = useLanguage();
 
   async function handleSignOut() {
     setIsSigningOut(true);
@@ -90,7 +92,7 @@ const SideBar = ({ member }) => {
       id="member-sidebar"
       aria-label="Member navigation"
     >
-      <h2 className="sidebar-heading">Member Menu</h2>
+      <h2 className="sidebar-heading">{t.active_member.member_home}</h2>
       <ul className="member-navigation">
         {navigationItems.map(({ label, links }, index) => {
           const hasActiveLink = links.some(({ to }) => {
@@ -125,7 +127,7 @@ const SideBar = ({ member }) => {
                     {/* These details come from the authenticated user's active member profile. */}
                     <li className="member-profile" aria-label="Member profile">
                       <p>
-                        <strong>Name</strong>
+                        <strong>{t.account.name}</strong>
                         <span>
                           {[member.firstName, member.lastName]
                             .filter(Boolean)
@@ -137,7 +139,7 @@ const SideBar = ({ member }) => {
                         <span>{member.email || "Not provided"}</span>
                       </p>
                       <p>
-                        <strong>Member number</strong>
+                        <strong>{t.account.member_number}</strong>
                         <span>{member.memberNumber || "Not provided"}</span>
                       </p>
                     </li>
@@ -149,7 +151,7 @@ const SideBar = ({ member }) => {
                         onClick={handleSignOut}
                         disabled={isSigningOut}
                       >
-                        {isSigningOut ? "Signing out..." : "Sign out"}
+                        {isSigningOut ? "Signing out..." : t.account.sign_out}
                       </button>
                     </li>
                   </>

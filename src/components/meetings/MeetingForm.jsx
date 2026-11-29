@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
-function MeetingForm({
+const MeetingForm = ({
   year,
   month,
   meeting,
   onSave,
   onCancel,
   isSaving = false,
-}) {
+}) => {
   const [meetingDate, setMeetingDate] = useState(meeting?.meetingDate || "");
   const [startTime, setStartTime] = useState(meeting?.startTime || "");
   const [location, setLocation] = useState(meeting?.location || "");
@@ -16,6 +17,8 @@ function MeetingForm({
   const lastDay = new Date(year, month, 0).getDate();
   const minDate = `${year}-${monthString}-01`;
   const maxDate = `${year}-${monthString}-${String(lastDay).padStart(2, "0")}`;
+
+  const { t } = useLanguage;
 
   const handleAddDetail = () => {
     setDetails([...details, ""]);
@@ -127,6 +130,6 @@ function MeetingForm({
       </div>
     </form>
   );
-}
+};
 
 export default MeetingForm;

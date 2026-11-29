@@ -1,11 +1,6 @@
-// createContext()	Creates a shared space for storing information.
-// useContext()	Allows components to access information from that shared space.
-// useState()	Stores the currently selected language and allows it to change.
-
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
+import { LanguageContext } from "./LanguageContext";
 import translations from "../translation";
-
-const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(
@@ -25,5 +20,3 @@ export const LanguageProvider = ({ children }) => {
     </LanguageContext.Provider>
   );
 };
-
-export const useLanguage = () => useContext(LanguageContext);

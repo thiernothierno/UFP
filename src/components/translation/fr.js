@@ -22,9 +22,9 @@ const fr = {
         upcoming: "À venir"
     },
     contact: "Contact",
-    donate: "Faire un don",
+    donate: "Contribuer",
     search: {
-        placeholder: "Posez-nous toutes vos questions sur l'UFP"
+        placeholder: "Vos questions sur l'UFP"
     },
     mode: {
         dark_mode: "Mode sombre",
@@ -44,10 +44,14 @@ home_page: {
 
 // Page À propos
 about_page : {
-the_story: ``,
-who_we_are: ``,
-what_we_do: ``,
-our_mission: ``
+  the_story: "L'histoire",
+  the_story_content: ``,
+  who_we_are: "Qui sommes-nous",
+  whoe_we_are_content: ``,
+  what_we_do: "Ce que nous faisons",
+  what_we_do_content: ``,
+  our_mission: "Notre mission",
+  our_mission_content: ``
 },
 
 // Page des événements
@@ -67,17 +71,21 @@ contact_page: {
     description: "N'hésitez pas à utiliser le formulaire ou à nous envoyer un e-mail",
     other_way_to_contact: "Autres moyens de nous contacter",
     first_name: "Prénom",
-    last_name: "Nom de famille",
+    first_name_placeholder: "Entrez votre prénom",
+    last_name: "Nom",
+    last_name_placeholder: "Entrez votre nom",
     email : "E-mail",
+    email_placeholder: "Entrez votre adresse e-mail",
     phone: "Téléphone",
+    phone_placeholder: "Entrez votre numéro de téléphone",
     message: "Message",
+    message_placeholder: "Entrez votre message",
     submit: "Envoyer"
-
 },
 
 // Membres actifs et conseil d'administration
 
-active_home :{
+active_member :{
 member_menu : "MENU DES MEMBRES",
 menu : {
     payment: "Paiements",
@@ -128,7 +136,8 @@ member_payments : {
             dec: "Déc",
             y_fee: "Cotisation annuelle",
             total: "Total",
-            grand_total: "Total général"
+            grand_total: "Total général",
+            no_member_found: "Aucun membre trouvé"
         }
 
 
@@ -220,9 +229,11 @@ member_payments : {
       all_summary : {
         summary: "Résumé",
         title: "Bilan annuel des membres",
-        missing_payment: "Paiements manquants",
-        total_infraction: "Nombre total d'infractions",
-        total_own : "Total personnel"
+        total_missing_payment: "Paiements manquants",
+        total_paid: "Total payé",
+        total_infraction: "Total des infractions",
+        unpaid_annuel_fee: "Cotisation annuelle impayée",
+        total_own: "Total dû"
 
     },
 
@@ -243,6 +254,8 @@ all_rules : {
         title_regulations: "Règlements",
         back_to_rule: "Retour aux règles",
         add_rule: "Ajouter une règle",
+        no_social_rule_added_yet: "Aucune règle sociale n’a encore été ajoutée",
+         no_regulation_rule_added_yet: "Aucun règlement n’a encore été ajoutée",
         create_rule : {  
                 add_new_rule: "Ajouter une nouvelle règle",
                 rule_title: "Titre de la règle",
@@ -252,6 +265,8 @@ all_rules : {
                 date: "Date d'adoption",
                 adding_rule: "Ajouter la règle",
                 cancelling_rule: "Annuler",
+                edit: "Modifier",
+                delete: "Supprimer"
 
             },  
         
@@ -283,7 +298,7 @@ meetings : {
     },
 
     create_meeting :{
-        title: `Réunion de ${formattedMonth} ${year}`,
+        title: "Réunion",
         description: "Aucun détail concernant la réunion de ce mois n'a été publié.",
         add_meeting: "+ Ajouter les détails de la réunion",
         meeting_detail : {

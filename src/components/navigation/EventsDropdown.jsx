@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 import "./eventsDropdown.css";
 
 const EventsDropdown = ({ memberNavState }) => {
@@ -8,6 +9,8 @@ const EventsDropdown = ({ memberNavState }) => {
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
   const menuId = useId();
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -57,7 +60,7 @@ const EventsDropdown = ({ memberNavState }) => {
         aria-controls={menuId}
         onClick={() => setIsOpen((open) => !open)}
       >
-        Events
+        {t.navigation.event}
       </button>
       <div
         className={`dropdown-content${isOpen ? " dropdown-content-open" : ""}`}
@@ -69,7 +72,7 @@ const EventsDropdown = ({ memberNavState }) => {
           aria-current={pathname === "/past-event" ? "page" : undefined}
           onClick={closeMenu}
         >
-          Past
+          {t.navigation.events.past}
         </Link>
         <Link
           to="/upcoming-event"
@@ -77,7 +80,7 @@ const EventsDropdown = ({ memberNavState }) => {
           aria-current={pathname === "/upcoming-event" ? "page" : undefined}
           onClick={closeMenu}
         >
-          Upcoming
+          {t.navigation.events.upcoming}
         </Link>
       </div>
     </li>

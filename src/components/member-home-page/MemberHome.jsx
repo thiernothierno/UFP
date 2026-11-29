@@ -3,8 +3,11 @@ import { Outlet, useLocation } from "react-router-dom";
 import SideBar from "./SideBar";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
+import { useLanguage } from "../context/LanguageContext";
 
 const MemberHome = ({ member }) => {
+  const { t } = useLanguage();
+
   const { pathname } = useLocation();
   const wideTablePage =
     pathname === "/user-login/records" ||
@@ -39,7 +42,9 @@ const MemberHome = ({ member }) => {
               })
             }
           >
-            {sidebarVisible ? "Hide member menu" : "Show member menu"}
+            {sidebarVisible
+              ? t.active_member.hide_menu
+              : t.active_member.show_menu}
           </button>
           <Outlet />
         </section>

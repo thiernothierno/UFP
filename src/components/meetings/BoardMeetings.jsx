@@ -3,6 +3,8 @@ import MeetingForm from "./MeetingForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
+
 import "./meetings.css";
 
 const months = [
@@ -20,7 +22,7 @@ const months = [
   "December",
 ];
 
-function BoardMeetings() {
+const BoardMeetings = () => {
   const member = useMember();
   const canAdd = can(member.role, "add", "meetings");
   const canEdit = can(member.role, "edit", "meetings");
@@ -38,6 +40,8 @@ function BoardMeetings() {
   const [isSaving, setIsSaving] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     let isCurrent = true;
@@ -57,9 +61,7 @@ function BoardMeetings() {
         if (isCurrent) {
           setMeetings(
             data.map((meeting) => {
-              const [year, month] = meeting.meeting_date
-                .split("-")
-                .map(Number);
+              const [year, month] = meeting.meeting_date.split("-").map(Number);
 
               return {
                 ...meeting,
@@ -109,10 +111,7 @@ function BoardMeetings() {
         details: meetingData.details,
       };
       const query = editingMeeting
-        ? supabase
-            .from("meetings")
-            .update(values)
-            .eq("id", editingMeeting.id)
+        ? supabase.from("meetings").update(values).eq("id", editingMeeting.id)
         : supabase.from("meetings").insert(values);
       const { data: savedMeeting, error } = await query
         .select("id, meeting_date, start_time, location, details, created_at")
@@ -135,9 +134,7 @@ function BoardMeetings() {
       setMeetings((previousMeetings) =>
         editingMeeting
           ? previousMeetings.map((meeting) =>
-              meeting.id === normalizedMeeting.id
-                ? normalizedMeeting
-                : meeting,
+              meeting.id === normalizedMeeting.id ? normalizedMeeting : meeting,
             )
           : [...previousMeetings, normalizedMeeting],
       );
@@ -202,11 +199,11 @@ function BoardMeetings() {
 
   return (
     <div className="meetings-container">
-      <h2 className="meetings-title">Board Meeting Details</h2>
+      <h2 className="meetings-title">{t.meetings.title}</h2>
       {loadError && <p role="alert">Could not load meetings: {loadError}</p>}
 
       <div className="meetings-year">
-        <label>Select Year:</label>
+        <label>{t.meetings.select_year}</label>
 
         <select
           value={selectedYear}
@@ -237,7 +234,8 @@ function BoardMeetings() {
             className={[
               "month-button",
               selectedMonth === index + 1 && "active",
-              selectedYear === currentYear && currentMonth === index + 1 &&
+              selectedYear === currentYear &&
+                currentMonth === index + 1 &&
                 "current-month",
             ]
               .filter(Boolean)
@@ -260,7 +258,8 @@ function BoardMeetings() {
       {selectedMonth !== null && (
         <div className="meeting-details">
           <h3>
-            {months[selectedMonth - 1]} {selectedYear} Meeting
+            {months[selectedMonth - 1]} {selectedYear}{" "}
+            {t.meetings.create_meeting.title}
           </h3>
 
           {isLoading ? (
@@ -299,15 +298,13 @@ function BoardMeetings() {
               )}
             </div>
           ) : (
-            <p>No meeting details have been posted for this month.</p>
+            <p>{t.meetings.create_meeting.description}</p>
           )}
 
           {deleteError && (
             <p role="alert">Could not delete meeting: {deleteError}</p>
           )}
-          {formError && (
-            <p role="alert">Could not save meeting: {formError}</p>
-          )}
+          {formError && <p role="alert">Could not save meeting: {formError}</p>}
 
           {canAdd && !selectedMeeting && !showForm && (
             <button
@@ -316,7 +313,7 @@ function BoardMeetings() {
                 setShowForm(true);
               }}
             >
-              + Add Meeting Details
+              {t.meetings.create_meeting.add_meeting}
             </button>
           )}
 
@@ -337,6 +334,6 @@ function BoardMeetings() {
       )}
     </div>
   );
-}
+};
 
 export default BoardMeetings;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 import "./summary.css";
 
 const paymentMonths = [
@@ -46,6 +47,7 @@ const currency = (amount) =>
 const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [today, setToday] = useState(() => new Date());
+  const { t } = useLanguage();
 
   useEffect(() => {
     const nextDay = new Date(
@@ -178,10 +180,10 @@ const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
 
   return (
     <div>
-      <h2>Annual Member Summary</h2>
+      <h2>{t.member_payments.all_summary.title}</h2>
       <input
         type="text"
-        placeholder="Search by ID or First Name..."
+        placeholder={t.member_payments.search.placeholder}
         value={searchTerm}
         className="search-bar-summary"
         onChange={(e) => setSearchTerm(e.target.value)}
@@ -191,14 +193,14 @@ const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
         <table border="1" cellPadding="8" className="summary-table">
           <thead>
             <tr>
-              <th>ID</th>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>Total Paid</th>
-              <th>Total Missing Payment</th>
-              <th>Unpaid Annual Fee</th>
-              <th>Total Infraction</th>
-              <th>Total Own</th>
+              <th>{t.member_payments.id}</th>
+              <th>{t.member_payments.first_name}</th>
+              <th>{t.member_payments.last_name}</th>
+              <th>{t.member_payments.all_summary.total_paid}</th>
+              <th>{t.member_payments.all_summary.total_missing_payment}</th>
+              <th>{t.member_payments.all_summary.unpaid_annuel_fee}</th>
+              <th>{t.member_payments.all_summary.total_infraction}</th>
+              <th>{t.member_payments.all_summary.total_own}</th>
             </tr>
           </thead>
 
@@ -226,7 +228,10 @@ const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
 
           <tfoot>
             <tr>
-              <th colSpan="3">Grand Total</th>
+              <th colSpan="3">
+                {" "}
+                {t.member_payments.all_payments.months_and_total.grand_total}
+              </th>
 
               <th>{currency(grandPaidTotal)}</th>
 
@@ -238,6 +243,17 @@ const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
 
               <th>{currency(grandCombinedTotal)}</th>
             </tr>
+            {filteredRows.length === 0 && (
+              <tr>
+                <td colSpan="16">
+                  {" "}
+                  {
+                    t.member_payments.all_payments.months_and_total
+                      .no_member_found
+                  }
+                </td>
+              </tr>
+            )}
           </tfoot>
         </table>
       </div>

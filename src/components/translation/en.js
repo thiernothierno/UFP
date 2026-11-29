@@ -1,6 +1,8 @@
 const now = new Date();
 const year = now.getFullYear();
-const month = now.getMonth();
+
+const month = now.toLocaleString("fr-FR", { month: "long" });
+const formattedMonth = month.charAt(0).toUpperCase() + month.slice(1);
 
 const en = {
 
@@ -41,10 +43,14 @@ home_page: {
 
 // About Page
 about_page : {
-the_story: ``,
-who_we_are: ``,
-what_we_do: ``,
-our_mission: ``
+the_story: "The Story",
+the_story_content: ``,
+who_we_are: "Who We Are",
+whoe_we_are_content: ``,
+what_we_do: "What We Do",
+what_we_do_content: ``,
+our_mission: "Our Mission",
+our_mission_content: ``
 },
 
 // Event Page
@@ -64,22 +70,27 @@ contact_page: {
     description: "Feel free to use the form or send us an email",
     other_way_to_contact: "Other Way To Contact Us",
     first_name: "First Name",
+    first_name_placeholder: "Enter your first name",
     last_name: "Last Name",
+    last_name_placeholder: "Enter your last name",
     email : "Email",
+    email_placeholder: "Enter your email address",
     phone: "Phone",
+    phone_placeholder: "Enter your phone number",
     message: "Message",
+    message_placeholder: "Enter your message",
     submit: "Submit"
 
 },
 
 // Active member and board
 
-active_home :{
+active_member :{
 member_menu : "MEMBER MENU",
 menu : {
     payment: "Payments",
     rules: "Rules",
-    meeting_and_assistance: "Meetings & Assistance",
+    meeting_and_assistance: "Meetings & Assistance", 
     meeting_summary: "Meeting Summary",
     withdrawal: "Withdrawal",
     account: "Account"
@@ -95,7 +106,7 @@ member_home: "Member Home"
 
 member_payments : {
     title: "Member Records",
-    select_year: "Select Year",
+    select_year: "Select Year: ",
     payment : "Payments",
     infraction: "Infractions",
     summary: "Summary",
@@ -125,7 +136,8 @@ member_payments : {
             dec: "Dec",
             y_fee: "Y_fee",
             total: "Total",
-            grand_total: "Grand Total"
+            grand_total: "Grand Total",
+            no_member_found: "No members found",    
         }
 
 
@@ -217,8 +229,10 @@ member_payments : {
       all_summary : {
         summary: "Summary",
         title: "Annual Member Summary",
-        missing_payment: "Missing Payment",
+        total_missing_payment: "Missing Payment",
+        total_paid: "Total Paid",
         total_infraction: "Total Infraction",
+        unpaid_annuel_fee : "Unpaid Annual Fee",
         total_own : "Total Own"
 
     },
@@ -240,6 +254,8 @@ all_rules : {
         title_regulations: "Regulations",
         back_to_rule: "Back to Rules",
         add_rule: "Add Rule",
+        no_social_rule_added_yet : "No social rules have been added yet",
+        no_regulation_rule_added_yet : "No social rules have been added yet",
         create_rule : {  
                 add_new_rule: "Add New Rule",
                 rule_title: "Rule Title",
@@ -249,6 +265,8 @@ all_rules : {
                 date: "Date Adopted",
                 adding_rule: "Add Rule",
                 cancelling_rule: "Cancel",
+                edit: "Edit",
+                delete: "Delete"
 
             },  
         
@@ -263,7 +281,7 @@ all_rules : {
 
 meetings : { 
     title : "Board Meeting Details",
-    select_year: "Select Year",
+    select_year: "Select Year ",
     month: {
         jan: "January",
         fev: "February",
@@ -280,7 +298,7 @@ meetings : {
     },
 
     create_meeting :{
-        title: `${month} ${year} Meeting`,
+        title: "Meeting",
         description: "No meeting details have been posted for this month.",
         add_meeting: "+ Add Meeting Details",
         meeting_detail : {
@@ -376,7 +394,7 @@ meeting_summary: {
     },
 
     create_summary :{
-        title: `${month} ${year} Meeting Summary`,
+        title: `${formattedMonth} ${year} Meeting Summary`,
         description: "No summary has been posted for this month.",
         add_meeting: "+ Add Summary",
         summary_detail : {

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 import "./payment.css";
 const months = [
   "Jan",
@@ -34,6 +35,8 @@ const MonthlyPaymentTracking = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [currentMonth] = useState(() => months[new Date().getMonth()]);
 
+  const { t } = useLanguage();
+
   // function that handle individual cell without affect others.
   const handleMonthlyFee = (id, month, value) => {
     if (readOnly) return;
@@ -66,11 +69,11 @@ const MonthlyPaymentTracking = ({
 
   return (
     <div>
-      <h2>Monthly Payment Tracking</h2>
+      <h2>{t.member_payments.all_payments.title}</h2>
       {/* Input search bar */}
       <input
         type="text"
-        placeholder="Search by ID or First Name..."
+        placeholder={t.member_payments.search.placeholder}
         className="search-bar-payment"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
@@ -83,9 +86,9 @@ const MonthlyPaymentTracking = ({
           <table className="payment-table">
             <thead>
               <tr>
-                <th>ID</th>
-                <th>First Name</th>
-                <th>Last Name</th>
+                <th>{t.member_payments.id}</th>
+                <th>{t.member_payments.first_name}</th>
+                <th>{t.member_payments.last_name}</th>
                 {months.map((month) => (
                   <th
                     className={
@@ -98,7 +101,7 @@ const MonthlyPaymentTracking = ({
                     {month}
                   </th>
                 ))}
-                <th>Total</th>
+                <th>{t.member_payments.all_payments.months_and_total.total}</th>
               </tr>
             </thead>
             <tbody>
@@ -157,7 +160,9 @@ const MonthlyPaymentTracking = ({
                 </tr>
               ))}
               <tr className="payment-total-row">
-                <td colSpan="3">Grand Total</td>
+                <td colSpan="3">
+                  {t.member_payments.all_payments.months_and_total.grand_total}
+                </td>
 
                 {months.map((month) => (
                   <td key={month}>
@@ -176,7 +181,13 @@ const MonthlyPaymentTracking = ({
               </tr>
               {filteredRows.length === 0 && (
                 <tr>
-                  <td colSpan="16">No members found.</td>
+                  <td colSpan="16">
+                    {" "}
+                    {
+                      t.member_payments.all_payments.months_and_total
+                        .no_member_found
+                    }
+                  </td>
                 </tr>
               )}
             </tbody>

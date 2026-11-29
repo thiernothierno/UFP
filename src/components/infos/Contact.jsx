@@ -6,9 +6,12 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import "./contact.css";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
+import { useLanguage } from "../context/LanguageContext";
+
 const Contact = () => {
   const { state } = useLocation();
   const isMemberView = state?.memberView === true;
+  const { t } = useLanguage();
 
   return (
     <div className="page-container">
@@ -20,8 +23,8 @@ const Contact = () => {
         <div className="contact-layout">
           <div className="contact-info">
             <div className="contact-item">
-              <h2>Contact Us</h2>
-              <p>Feel free to use the form or send us an email</p>
+              <h2>{t.contact_page.title}</h2>
+              <p>{t.contact_page.description}</p>
               <p>
                 <PhoneIcon />
                 888-888-8888
@@ -32,7 +35,7 @@ const Contact = () => {
               </p>
             </div>
             <div className="contact-item">
-              <h2>Other Way To Contact Us</h2>
+              <h2>{t.contact_page.other_way_to_contact}</h2>
               <p>
                 <FacebookIcon />
                 facebook

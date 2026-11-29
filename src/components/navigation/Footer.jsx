@@ -1,11 +1,15 @@
+import { useLanguage } from "../context/LanguageContext";
+
 import "./footer.css";
 
 const Footer = () => {
   const now = new Date();
   const year = now.getFullYear();
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
-      <p>© {year} UFP. All rights reserved.</p>
+      <p>{t.home_page.footer}</p>
     </footer>
   );
 };

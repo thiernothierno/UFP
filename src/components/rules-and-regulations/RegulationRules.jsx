@@ -1,5 +1,6 @@
 import { useState } from "react";
 import RuleForm from "./RuleForm";
+import { useLanguage } from "../context/LanguageContext";
 
 const RegulationRules = ({
   rules,
@@ -19,6 +20,8 @@ const RegulationRules = ({
 }) => {
   const [showForm, setShowForm] = useState(false);
   const [editingRule, setEditingRule] = useState(null);
+
+  const { t } = useLanguage();
 
   const handleSave = async (ruleData) => {
     const saved = editingRule
@@ -55,16 +58,18 @@ const RegulationRules = ({
     <div className="regulation-rules-container">
       <div className="rules-toolbar">
         <button onClick={onBack} className="back-to-rules">
-          Back to Rules
+          {t.all_rules.rules_and_regulation.back_to_rule}
         </button>
         {canAdd && !showForm && (
           <button onClick={() => setShowForm(true)} className="add-rules">
-            Add Rule
+            {t.all_rules.rules_and_regulation.add_rule}
           </button>
         )}
       </div>
 
-      <h2 className="rules-title">Regulations</h2>
+      <h2 className="rules-title">
+        {t.all_rules.rules_and_regulation.title_regulations}
+      </h2>
       {loadError && <p role="alert">Could not load rules: {loadError}</p>}
       {saveError && <p role="alert">Could not save rule: {saveError}</p>}
       {deleteError && <p role="alert">Could not delete rule: {deleteError}</p>}
@@ -82,7 +87,7 @@ const RegulationRules = ({
       {isLoading ? (
         <p role="status">Loading rules...</p>
       ) : loadError ? null : rules.length === 0 ? (
-        <p>No regulations have been added yet.</p>
+        <p>{t.all_rules.rules_and_regulation.no_regulation_rule_added_yet}</p>
       ) : (
         <div className="rules-grid">
           {rules.map((rule) => (
@@ -100,7 +105,7 @@ const RegulationRules = ({
                       onClick={() => handleEdit(rule)}
                       disabled={isSaving || deletingRuleId !== null}
                     >
-                      Edit
+                      {t.all_rules.rules_and_regulation.create_rule.edit}
                     </button>
                   )}
                   {canDelete && (
@@ -108,7 +113,9 @@ const RegulationRules = ({
                       onClick={() => handleDelete(rule)}
                       disabled={deletingRuleId !== null || isSaving}
                     >
-                      {deletingRuleId === rule.id ? "Deleting..." : "Delete"}
+                      {deletingRuleId === rule.id
+                        ? "Deleting..."
+                        : t.all_rules.rules_and_regulation.create_rule.delete}
                     </button>
                   )}
                 </div>

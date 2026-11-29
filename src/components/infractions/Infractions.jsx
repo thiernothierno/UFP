@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 import "./infractions.css";
 const months = [
   "Jan",
@@ -33,6 +34,7 @@ const Infractions = ({
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
   const [currentMonth] = useState(() => months[new Date().getMonth()]);
+  const { t } = useLanguage();
 
   // Update an individual infraction
   const handleChange = (id, month, category, value) => {
@@ -81,14 +83,14 @@ const Infractions = ({
 
   return (
     <div>
-      <h2>Member Infraction Tracking</h2>
+      <h2>{t.member_payments.all_infractions.title}</h2>
       {/* <p>Infraction amounts are recorded in USD.</p> */}
 
       {/* Search */}
       <input
         type="text"
         className="search-bar-infraction"
-        placeholder="Search by ID or first name..."
+        placeholder={t.member_payments.search.placeholder}
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
@@ -110,9 +112,9 @@ const Infractions = ({
               {/* TABLE HEADER */}
               <thead>
                 <tr>
-                  <th rowSpan="2">ID</th>
-                  <th rowSpan="2">First Name</th>
-                  <th rowSpan="2">Last Name</th>
+                  <th rowSpan="2">{t.member_payments.id}</th>
+                  <th rowSpan="2">{t.member_payments.first_name}</th>
+                  <th rowSpan="2">{t.member_payments.last_name}</th>
 
                   {months.map((month) => (
                     <th
@@ -128,17 +130,15 @@ const Infractions = ({
                     </th>
                   ))}
 
-                  <th rowSpan="2">Total</th>
+                  <th rowSpan="2">
+                    {t.member_payments.all_payments.months_and_total.total}
+                  </th>
                 </tr>
 
                 <tr>
                   {months.map((month) =>
                     categories.map((category) => (
-                      <th
-                        key={`${month}_${category}`}
-                      >
-                        {category}
-                      </th>
+                      <th key={`${month}_${category}`}>{category}</th>
                     )),
                   )}
                 </tr>
@@ -226,7 +226,12 @@ const Infractions = ({
               {/* TABLE FOOTER */}
               <tfoot>
                 <tr>
-                  <th colSpan="3">Grand Total</th>
+                  <th colSpan="3">
+                    {
+                      t.member_payments.all_payments.months_and_total
+                        .grand_total
+                    }
+                  </th>
 
                   {months.map((month) =>
                     categories.map((category) => (
@@ -238,6 +243,17 @@ const Infractions = ({
 
                   <th>{formatCurrency(grandTotal)}</th>
                 </tr>
+                {filteredRows.length === 0 && (
+                  <tr>
+                    <td colSpan="16">
+                      {" "}
+                      {
+                        t.member_payments.all_payments.months_and_total
+                          .no_member_found
+                      }
+                    </td>
+                  </tr>
+                )}
               </tfoot>
             </table>
           </div>
