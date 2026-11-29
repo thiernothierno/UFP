@@ -3,6 +3,8 @@ import AssistanceForm from "./AssistanceForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
+
 import "./assistance.css";
 
 const Assistance = () => {
@@ -17,6 +19,8 @@ const Assistance = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deletingPostId, setDeletingPostId] = useState(null);
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     let isCurrent = true;
@@ -240,15 +244,15 @@ const Assistance = () => {
   return (
     <div className="assistance-container">
       <header className="assistance-header">
-        <h2>Member Assistance</h2>
-        <p>View and post assistance requests.</p>
+        <h2>{t.assistance.title}</h2>
+        <p>{t.assistance.description}</p>
 
         {canAdd && !showForm && (
           <button
             className="add-assistance-button"
             onClick={() => setShowForm(true)}
           >
-            Post Your Inquiry
+            {t.assistance.assistance_post}
           </button>
         )}
       </header>
@@ -266,7 +270,7 @@ const Assistance = () => {
       )}
 
       <div className="assistance-posts">
-        <h3>Assistance Requests</h3>
+        <h3>{t.assistance.assistance_request}</h3>
         {deleteError && (
           <p role="alert">Could not delete post: {deleteError}</p>
         )}
@@ -276,7 +280,7 @@ const Assistance = () => {
         ) : loadError ? (
           <p role="alert">Could not load assistance posts: {loadError}</p>
         ) : posts.length === 0 ? (
-          <p>No assistance requests have been posted yet.</p>
+          <p>{t.assistance.no_assistance_posted}</p>
         ) : (
           <div className="assistance-grid">
             {posts.map((post) => (
@@ -300,7 +304,7 @@ const Assistance = () => {
                       onClick={() => handleEdit(post)}
                       disabled={deletingPostId === post.id}
                     >
-                      Edit
+                      {t.assistance.create_post.edit}
                     </button>
                     {can(member.role, "delete", "assistance", {
                       userId: member.id,
@@ -310,7 +314,9 @@ const Assistance = () => {
                         onClick={() => handleDelete(post)}
                         disabled={deletingPostId === post.id}
                       >
-                        {deletingPostId === post.id ? "Deleting..." : "Delete"}
+                        {deletingPostId === post.id
+                          ? "Deleting..."
+                          : t.assistance.create_post.delete}
                       </button>
                     )}
                   </div>

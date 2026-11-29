@@ -307,9 +307,13 @@ meetings : {
             time: "Heure de début",
             location: "Lieu",
             topics: "Détails de la réunion",
+            detail: "Détail de la réunion",
             add_topic: "+ Ajouter un point",
             save: "Enregistrer la réunion",
-            cancel: "Annuler"
+            cancel: "Annuler",
+            edit: "Modifier",
+            delete: "Supprimer",
+            update: "Modifier la réunion"
         }
     }
 
@@ -324,14 +328,18 @@ agenda: {
     post_agenda: "Publier votre sujet",
     create_agenda : {
         title: "Créer une publication à l'ordre du jour",
-        agenda_proposol: "Proposition à l'ordre du jour",
+        agenda_proposol: "Titre de la proposition",
         description: "Description",
+        agenda_proposol_placeholder: "Le titre de votre proposition",
+        description: "Description",
+        description_placeholder: "Decrivez la proposition",
         submit: "Soumettre",
         cancel: "Annuler",
         edit: "Modifier",
         delete: "Supprimer"
     },
     agenda_suggestion: "Suggestion à l'ordre du jour",
+    no_agenda_posted: "Pas de suggestion partagée",
 
     edit_agenda: {
         topic: "Modifier la publication à l'ordre du jour",
@@ -353,7 +361,9 @@ assistance : {
     create_post: {
         topic: "Créer une demande d'assistance",
         title: "Titre de la demande",
+        assistance_title_placeholder: "Saisissez le titre de la demande",
         description: "Description",
+        assistance_description_placeholder: "Decrivez la demande",
         submit: "Soumettre",
         cancel: "Annuler",
         edit: "Modifier",
@@ -362,6 +372,7 @@ assistance : {
     },
 
     assistance_request: "Demandes d'assistance",
+    no_assistance_posted : "Pas de demande d'assistance Crée",
     edit_assistance: {
         topic: "Modifier la demande d'assistance",
         title: "Titre de la demande",
@@ -394,15 +405,16 @@ meeting_summary: {
     },
 
     create_summary :{
-        title: `Compte rendu de la réunion de ${formattedMonth} ${year}`,
+        title: "Compte rendu de la réunion de ",
         description: "Aucun compte rendu n'a été publié pour ce mois.",
         add_meeting: "+ Ajouter un compte rendu",
         summary_detail : {
-            title: "Ajouter un compte rendu de réunion",
+            title: "Ajouter le compte rendu de la réunion",
             description: "Détails du compte rendu",
             add_topic: "+ Ajouter un point",
             save: "Enregistrer le compte rendu",
             cancel: "Annuler",
+            edit: "Modifier"
         }
     },
 
@@ -432,9 +444,13 @@ withdrawal : {
     submitted_withdrawal: {
         title: "Retraits enregistrés",
         year: "Année",
+        all_years: "Toutes les années",
         placeholder: "Toutes les années",
         total_withdrawal: "Retraits",
         total_amount: "MONTANT TOTAL",
+        no_withdrawal_submitted: "Pas de retraits soumis",
+        use_above_form_to_add_withdrawal : "Utiliser la form ci-dessus pour initializer un retrait.",
+        displaying_withdrawal : "Les retraits apparaîtront ici lorsque le bureau les publiera.",
         edit: "Modifier",
         delete: "Supprimer",
         save_changes: "Enregistrer les modifications",

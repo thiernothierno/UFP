@@ -3,6 +3,7 @@ import AgendaForm from "./AgendaForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 import "./agenda.css";
 
 const AgendaSuggestion = () => {
@@ -17,6 +18,8 @@ const AgendaSuggestion = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deletingPostId, setDeletingPostId] = useState(null);
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     let isCurrent = true;
@@ -243,14 +246,14 @@ const AgendaSuggestion = () => {
   return (
     <div className="agenda-container">
       <header className="agenda-header">
-        <h2>Any topic you want to share?</h2>
+        <h2>{t.agenda.title}</h2>
 
         {canAdd && !showForm && (
           <button
             className="add-agenda-button"
             onClick={() => setShowForm(true)}
           >
-            Post Your Topic
+            {t.agenda.post_agenda}
           </button>
         )}
       </header>
@@ -267,7 +270,7 @@ const AgendaSuggestion = () => {
       )}
 
       <div className="agenda-posts">
-        <h3>Agenda Suggestion</h3>
+        <h3>{t.agenda.agenda_suggestion}</h3>
         {deleteError && (
           <p role="alert">Could not delete agenda post: {deleteError}</p>
         )}
@@ -277,7 +280,7 @@ const AgendaSuggestion = () => {
         ) : loadError ? (
           <p role="alert">Could not load agenda posts: {loadError}</p>
         ) : posts.length === 0 ? (
-          <p>No suggestion shared.</p>
+          <p>{t.agenda.no_agenda_posted}</p>
         ) : (
           <div className="agenda-grid">
             {posts.map((post) => (
@@ -305,7 +308,7 @@ const AgendaSuggestion = () => {
                       onClick={() => handleEdit(post)}
                       disabled={deletingPostId === post.id}
                     >
-                      Edit
+                      {t.agenda.create_agenda.edit}
                     </button>
                     {can(member.role, "delete", "agenda", {
                       userId: member.id,
@@ -315,7 +318,9 @@ const AgendaSuggestion = () => {
                         onClick={() => handleDelete(post)}
                         disabled={deletingPostId === post.id}
                       >
-                        {deletingPostId === post.id ? "Deleting..." : "Delete"}
+                        {deletingPostId === post.id
+                          ? "Deleting..."
+                          : t.agenda.create_agenda.delete}
                       </button>
                     )}
                   </div>

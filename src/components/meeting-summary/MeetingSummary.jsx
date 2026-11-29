@@ -3,6 +3,8 @@ import MeetingSummaryForm from "./MeetingSummaryForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
+
 import "./meetingSummary.css";
 
 const months = [
@@ -20,7 +22,7 @@ const months = [
   "December",
 ];
 
-function MeetingSummary() {
+const MeetingSummary = () => {
   const member = useMember();
   const canAdd = can(member.role, "add", "meeting-summary");
   const canEdit = can(member.role, "edit", "meeting-summary");
@@ -35,6 +37,8 @@ function MeetingSummary() {
   const [editingSummary, setEditingSummary] = useState(null);
   const [saveError, setSaveError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     let isCurrent = true;
@@ -155,13 +159,13 @@ function MeetingSummary() {
 
   return (
     <div className="meetings-container">
-      <h2 className="meetings-title">Meeting Summary</h2>
+      <h2 className="meetings-title">{t.meeting_summary.title}</h2>
       {loadError && (
         <p role="alert">Could not load meeting summaries: {loadError}</p>
       )}
 
       <div className="meetings-year">
-        <label htmlFor="summary-year">Select Year:</label>
+        <label htmlFor="summary-year">{t.meeting_summary.select_year}</label>
         <select
           id="summary-year"
           value={selectedYear}
@@ -220,7 +224,8 @@ function MeetingSummary() {
       {selectedMonth !== null && (
         <div className="meeting-details">
           <h3>
-            {months[selectedMonth - 1]} {selectedYear} Meeting Summary
+            {t.meeting_summary.create_summary.title}
+            {months[selectedMonth - 1]} {selectedYear}
           </h3>
 
           {isLoading ? (
@@ -235,12 +240,14 @@ function MeetingSummary() {
 
               {canEdit && (
                 <div className="meeting-actions">
-                  <button onClick={handleEdit}>Edit</button>
+                  <button onClick={handleEdit}>
+                    {t.meeting_summary.create_summary.summary_detail.edit}
+                  </button>
                 </div>
               )}
             </div>
           ) : (
-            <p>No summary has been posted for this month.</p>
+            <p>{t.meeting_summary.create_summary.description}</p>
           )}
 
           {saveError && (
@@ -259,7 +266,7 @@ function MeetingSummary() {
                   setShowForm(true);
                 }}
               >
-                + Add Summary
+                {t.meeting_summary.create_summary.add_meeting}
               </button>
             )}
 
@@ -276,6 +283,6 @@ function MeetingSummary() {
       )}
     </div>
   );
-}
+};
 
 export default MeetingSummary;

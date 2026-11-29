@@ -307,9 +307,14 @@ meetings : {
             time: "Start Time",
             location: "Location",
             topics: "Meeting Details",
+            detail: "Meeting detail",
             add_topic: "+ Add Bullet Point",
             save: "Save Meeting",
-            cancel: "Cancel"
+            cancel: "Cancel",
+            edit: "Edit",
+            delete: "Delete",
+            update: "Update Meeting",
+            
         }
     }
 
@@ -321,17 +326,20 @@ meetings : {
 
 agenda: {
     title: "Any topic you want to share?",
-    post_agenda: "Post Your Topic",
+    post_agenda: "Share Your Topic",
     create_agenda : {
         title: "Create agenda post",
-        agenda_proposol: "Agenda Proposal",
+        agenda_proposol: "Agenda Title",
+        agenda_proposol_placeholder: "Enter agenda title",
         description: "Description",
+        description_placeholder: "Describe the agenda needed",
         submit: "Submit ",
         cancel: "Cancel",
         edit: "Edit",
         delete: "Delete"
     },
     agenda_suggestion: "Agenda Suggestion",
+    no_agenda_posted: "No suggestion shared.",
 
     edit_agenda: {
         topic: "Edit Agenda Post",
@@ -353,7 +361,9 @@ assistance : {
     create_post: {
         topic: "Create Assistance Post",
         title: "Assistance Title",
+        assistance_title_placeholder: "Enter assistance title",
         description: "Description",
+        assistance_description_placeholder: "Describe the assistance needed",
         submit: "Submit",
         cancel: "Cancel",
         edit: "Edit",
@@ -362,6 +372,7 @@ assistance : {
     },
 
     assistance_request: "Assistance Requests",
+    no_assistance_posted : "No assistance requests have been posted yet.",
     edit_assistance: {
         topic: "Edit Assistance Post",
         title: "Assistance Title",
@@ -376,7 +387,7 @@ assistance : {
 // Meeting Summary
 
 meeting_summary: {
-       title : "Meeting Summary",
+    title : "Meeting Summary",
     select_year: "Select Year",
     month: {
         jan: "January",
@@ -394,7 +405,7 @@ meeting_summary: {
     },
 
     create_summary :{
-        title: `${formattedMonth} ${year} Meeting Summary`,
+        title: "Meeting Summary of",
         description: "No summary has been posted for this month.",
         add_meeting: "+ Add Summary",
         summary_detail : {
@@ -403,6 +414,7 @@ meeting_summary: {
             add_topic: "+ Add Bullet Point",
             save: "Save Summary",
             cancel: "Cancel",
+            edit: "Edit"
         }
     },
 
@@ -432,9 +444,13 @@ withdrawal : {
     submitted_withdrawal: {
         title: "Submitted withdrawals",
         year: "Year",
+        all_years: "All years",
         placeholder: "All years",
         total_withdrawal: "Withdrawals",
         total_amount: "TOTAL AMOUNT",
+        no_withdrawal_submitted: "No withdrawals submitted",
+        use_above_form_to_add_withdrawal : "Use the form above to add the first withdrawal.",
+        displaying_withdrawal : "Withdrawals will appear here when the board posts them",
         edit: "Edit",
         delete: "Delete",
         save_changes: "Save changes",

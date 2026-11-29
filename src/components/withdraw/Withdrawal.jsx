@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
+
 import "./withdrawal.css";
 
 const Withdrawal = ({
@@ -12,6 +14,7 @@ const Withdrawal = ({
   isLoading,
   loadError,
 }) => {
+  const { t } = useLanguage();
   const [selectedYear, setSelectedYear] = useState("all");
   const years = [...new Set(records.map((record) => record.date.slice(0, 4)))]
     .filter(Boolean)
@@ -36,15 +39,21 @@ const Withdrawal = ({
       aria-labelledby="withdraw-records-title"
     >
       <div className="withdraw-records-header">
-        <h2 id="withdraw-records-title">Submitted withdrawals</h2>
+        <h2 id="withdraw-records-title">
+          {t.withdrawal.submitted_withdrawal.title}
+        </h2>
         <div className="withdraw-year-filter">
-          <label htmlFor="withdraw-year">Year</label>
+          <label htmlFor="withdraw-year">
+            {t.withdrawal.submitted_withdrawal.year}
+          </label>
           <select
             id="withdraw-year"
             value={activeYear}
             onChange={(event) => setSelectedYear(event.target.value)}
           >
-            <option value="all">All years</option>
+            <option value="all">
+              {t.withdrawal.submitted_withdrawal.all_years}
+            </option>
             {years.map((year) => (
               <option key={year} value={year}>
                 {year}
@@ -56,22 +65,25 @@ const Withdrawal = ({
 
       <div className="withdraw-summary" aria-label="Withdrawal totals">
         <div>
-          <span>Withdrawals</span>
+          <span>{t.withdrawal.submitted_withdrawal.total_withdrawal}</span>
           <strong>{filteredRecords.length}</strong>
         </div>
         <div>
-          <span>Total amount</span>
+          <span>{t.withdrawal.submitted_withdrawal.total_amount}</span>
           <strong>${totalAmount.toFixed(2)}</strong>
         </div>
       </div>
 
       {isLoading ? null : loadError ? null : records.length === 0 ? (
         <div className="withdraw-empty">
-          <strong>No withdrawals submitted</strong>
+          <strong>
+            {t.withdrawal.submitted_withdrawal.no_withdrawal_submitted}
+          </strong>
           <p>
             {canAdd
-              ? "Use the form above to add the first withdrawal."
-              : "Withdrawals will appear here when the board posts them."}
+              ? t.withdrawal.submitted_withdrawal
+                  .use_above_form_to_add_withdrawal
+              : t.withdrawal.submitted_withdrawal.displaying_withdrawal}
           </p>
         </div>
       ) : filteredRecords.length === 0 ? (
@@ -86,22 +98,32 @@ const Withdrawal = ({
           aria-label="Withdrawals"
         >
           <div className="withdraw-record-heading" role="row">
-            <span role="columnheader">Date</span>
-            <span role="columnheader">Receiver</span>
-            <span role="columnheader">Reason</span>
-            <span role="columnheader">Amount</span>
-            {(canEdit || canDelete) && (
-              <span role="columnheader">Actions</span>
-            )}
+            <span role="columnheader">{t.withdrawal.date}</span>
+            <span role="columnheader">{t.withdrawal.receiver}</span>
+            <span role="columnheader">{t.withdrawal.reason}</span>
+            <span role="columnheader">{t.withdrawal.amount}</span>
+            {(canEdit || canDelete) && <span role="columnheader">Actions</span>}
           </div>
           {filteredRecords.map((record) => (
             <div className="withdraw-record-row" role="row" key={record.id}>
-              <span role="cell" data-label="Date">{record.date}</span>
-              <span role="cell" data-label="Receiver">{record.receiver}</span>
-              <span role="cell" data-label="Reason">{record.reason}</span>
-              <span role="cell" data-label="Amount">${Number(record.amount).toFixed(2)}</span>
+              <span role="cell" data-label="Date">
+                {record.date}
+              </span>
+              <span role="cell" data-label="Receiver">
+                {record.receiver}
+              </span>
+              <span role="cell" data-label="Reason">
+                {record.reason}
+              </span>
+              <span role="cell" data-label="Amount">
+                ${Number(record.amount).toFixed(2)}
+              </span>
               {(canEdit || canDelete) && (
-                <div role="cell" data-label="Actions" className="withdraw-record-actions">
+                <div
+                  role="cell"
+                  data-label="Actions"
+                  className="withdraw-record-actions"
+                >
                   {canEdit && (
                     <button
                       className="withdraw-edit-button"
@@ -111,7 +133,7 @@ const Withdrawal = ({
                       title="Edit withdrawal"
                       disabled={isDeleting}
                     >
-                      Edit
+                      {t.withdrawal.submitted_withdrawal.edit}
                     </button>
                   )}
                   {canDelete && (
@@ -119,7 +141,11 @@ const Withdrawal = ({
                       className="withdraw-delete-button"
                       type="button"
                       onClick={() => {
-                        if (window.confirm(`Delete the withdrawal for ${record.receiver}?`)) {
+                        if (
+                          window.confirm(
+                            `Delete the withdrawal for ${record.receiver}?`,
+                          )
+                        ) {
                           onDelete(record.id);
                         }
                       }}
@@ -127,7 +153,9 @@ const Withdrawal = ({
                       title="Delete withdrawal"
                       disabled={isDeleting}
                     >
-                      {isDeleting ? "Deleting..." : "Delete"}
+                      {isDeleting
+                        ? "Deleting..."
+                        : t.withdrawal.submitted_withdrawal.delete}
                     </button>
                   )}
                 </div>

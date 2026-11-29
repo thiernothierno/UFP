@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 import "./withdrawal.css";
 
 const fields = [
@@ -27,6 +28,8 @@ const WithdrawalForm = ({
   const [values, setValues] = useState({ ...emptyValues });
   const [errors, setErrors] = useState({});
   const isFormVisible = isAdding || Boolean(editingRecord);
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (editingRecord) {
@@ -110,8 +113,8 @@ const WithdrawalForm = ({
   return (
     <section className="withdraw">
       <header className="withdraw-header">
-        <h1>Withdrawals</h1>
-        <p>Add a withdrawal or review the submitted records below.</p>
+        <h1>{t.withdrawal.title}</h1>
+        <p>{t.withdrawal.description}</p>
       </header>
       <form noValidate onSubmit={handleSubmit}>
         {isFormVisible && (
@@ -173,8 +176,8 @@ const WithdrawalForm = ({
               {isSaving
                 ? "Saving..."
                 : editingRecord
-                  ? "Save changes"
-                  : "Add withdrawal"}
+                  ? t.withdrawal.submitted_withdrawal.save_changes
+                  : t.withdrawal.add_withdrawal}
             </button>
           )}
           {editingRecord ? (
@@ -184,7 +187,7 @@ const WithdrawalForm = ({
               onClick={handleCancelEdit}
               disabled={isSaving}
             >
-              Cancel
+              {t.withdrawal.submitted_withdrawal.cancel}
             </button>
           ) : null}
         </div>

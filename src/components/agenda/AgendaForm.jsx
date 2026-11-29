@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
 const AgendaForm = ({ post, onSave, onCancel, isSaving = false }) => {
   const [title, setTitle] = useState(post?.title || "");
   const [description, setDescription] = useState(post?.description || "");
+
+  const { t } = useLanguage();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -15,33 +18,39 @@ const AgendaForm = ({ post, onSave, onCancel, isSaving = false }) => {
 
   return (
     <form className="agenda-form" onSubmit={handleSubmit}>
-      <h3>{post ? "Edit agenda post" : "Create agenda post"}</h3>
+      <h3>
+        {post ? t.agenda.edit_agenda.topic : t.agenda.create_agenda.title}
+      </h3>
 
-      <label>Agenda Title</label>
+      <label>{t.agenda.create_agenda.agenda_proposol}</label>
       <input
         type="text"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
-        placeholder="Enter agenda title"
+        placeholder={t.agenda.create_agenda.agenda_proposol_placeholder}
         required
       />
 
-      <label>Description</label>
+      <label>{t.agenda.create_agenda.description}</label>
       <textarea
         value={description}
         onChange={(event) => setDescription(event.target.value)}
-        placeholder="Describe the agenda needed"
+        placeholder={t.agenda.create_agenda.description_placeholder}
         rows="5"
         required
       />
 
       <div className="agenda-form-buttons">
         <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : post ? "Save Changes" : "Submit"}
+          {isSaving
+            ? "Saving..."
+            : post
+              ? t.agenda.edit_agenda.save
+              : t.agenda.create_agenda.submit}
         </button>
 
         <button type="button" onClick={onCancel} disabled={isSaving}>
-          Cancel
+          {t.agenda.create_agenda.cancel}
         </button>
       </div>
     </form>

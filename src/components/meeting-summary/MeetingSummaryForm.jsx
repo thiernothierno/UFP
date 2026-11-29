@@ -1,8 +1,16 @@
 import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
-function MeetingSummaryForm({ meeting, onSave, onCancel, isSaving = false }) {
+const MeetingSummaryForm = ({
+  meeting,
+  onSave,
+  onCancel,
+  isSaving = false,
+}) => {
   const [details, setDetails] = useState(meeting?.details || [""]);
   const [validationError, setValidationError] = useState("");
+
+  const { t } = useLanguage();
 
   const handleAddDetail = () => {
     setDetails((previousDetails) => [...previousDetails, ""]);
@@ -38,8 +46,12 @@ function MeetingSummaryForm({ meeting, onSave, onCancel, isSaving = false }) {
 
   return (
     <form className="meeting-form" onSubmit={handleSubmit}>
-      <h3>{meeting ? "Edit Meeting Summary" : "Add Meeting Summary"}</h3>
-      <h4>Summary Details</h4>
+      <h3>
+        {meeting
+          ? t.meeting_summary.edit_summary.title
+          : t.meeting_summary.create_summary.summary_detail.title}
+      </h3>
+      <h4>{t.meeting_summary.create_summary.summary_detail.description}</h4>
 
       {details.map((detail, index) => (
         <div className="detail-input" key={index}>
@@ -59,7 +71,7 @@ function MeetingSummaryForm({ meeting, onSave, onCancel, isSaving = false }) {
               onClick={() => handleRemoveDetail(index)}
               disabled={isSaving}
             >
-              Remove
+              {t.meeting_summary.edit_summary.remove}
             </button>
           )}
         </div>
@@ -68,20 +80,24 @@ function MeetingSummaryForm({ meeting, onSave, onCancel, isSaving = false }) {
       {validationError && <p role="alert">{validationError}</p>}
 
       <button type="button" onClick={handleAddDetail} disabled={isSaving}>
-        + Add Bullet Point
+        {t.meeting_summary.create_summary.summary_detail.add_topic}
       </button>
 
       <div className="meeting-summary-form-actions">
         <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : meeting ? "Update Summary" : "Save Summary"}
+          {isSaving
+            ? "Saving..."
+            : meeting
+              ? t.meeting_summary.edit_summary.update
+              : t.meeting_summary.create_summary.summary_detail.save}
         </button>
 
         <button type="button" onClick={onCancel} disabled={isSaving}>
-          Cancel
+          {t.meeting_summary.create_summary.summary_detail.cancel}
         </button>
       </div>
     </form>
   );
-}
+};
 
 export default MeetingSummaryForm;

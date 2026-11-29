@@ -18,7 +18,7 @@ const MeetingForm = ({
   const minDate = `${year}-${monthString}-01`;
   const maxDate = `${year}-${monthString}-${String(lastDay).padStart(2, "0")}`;
 
-  const { t } = useLanguage;
+  const { t } = useLanguage();
 
   const handleAddDetail = () => {
     setDetails([...details, ""]);
@@ -58,9 +58,13 @@ const MeetingForm = ({
 
   return (
     <form className="meeting-form" onSubmit={handleSubmit}>
-      <h3>{meeting ? "Edit Meeting Details" : "Add Meeting Details"}</h3>
+      <h3>
+        {meeting
+          ? "Edit Meeting Details"
+          : t.meetings.create_meeting.meeting_detail.title}
+      </h3>
 
-      <label>Meeting Date:</label>
+      <label>{t.meetings.create_meeting.meeting_detail.date}</label>
       <input
         type="date"
         value={meetingDate}
@@ -71,7 +75,7 @@ const MeetingForm = ({
         disabled={isSaving}
       />
 
-      <label>Start Time:</label>
+      <label>{t.meetings.create_meeting.meeting_detail.time}</label>
       <input
         type="time"
         value={startTime}
@@ -80,7 +84,7 @@ const MeetingForm = ({
         disabled={isSaving}
       />
 
-      <label>Location:</label>
+      <label>{t.meetings.create_meeting.meeting_detail.location}</label>
       <input
         type="text"
         value={location}
@@ -89,7 +93,7 @@ const MeetingForm = ({
         disabled={isSaving}
       />
 
-      <h4>Meeting Details</h4>
+      <h4>{t.meetings.create_meeting.meeting_detail.topics}</h4>
 
       {details.map((detail, index) => (
         <div className="detail-input" key={index}>
@@ -116,16 +120,20 @@ const MeetingForm = ({
       ))}
 
       <button type="button" onClick={handleAddDetail} disabled={isSaving}>
-        + Add Bullet Point
+        {t.meetings.create_meeting.meeting_detail.add_topic}
       </button>
 
       <div className="meeting-form-actions">
         <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : meeting ? "Update Meeting" : "Save Meeting"}
+          {isSaving
+            ? "Saving..."
+            : meeting
+              ? t.meetings.create_meeting.meeting_detail.update
+              : t.meetings.create_meeting.meeting_detail.save}
         </button>
 
         <button type="button" onClick={onCancel} disabled={isSaving}>
-          Cancel
+          {t.meetings.create_meeting.meeting_detail.cancel}
         </button>
       </div>
     </form>

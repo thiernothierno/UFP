@@ -288,10 +288,16 @@ const BoardMeetings = () => {
 
               {(canEdit || canDelete) && (
                 <div className="meeting-actions">
-                  {canEdit && <button onClick={handleEdit}>Edit</button>}
+                  {canEdit && (
+                    <button onClick={handleEdit}>
+                      {t.meetings.create_meeting.meeting_detail.edit}
+                    </button>
+                  )}
                   {canDelete && (
                     <button onClick={handleDelete} disabled={isDeleting}>
-                      {isDeleting ? "Deleting..." : "Delete"}
+                      {isDeleting
+                        ? "Deleting..."
+                        : t.meetings.create_meeting.meeting_detail.delete}
                     </button>
                   )}
                 </div>
