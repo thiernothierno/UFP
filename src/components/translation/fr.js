@@ -79,7 +79,7 @@ contact_page: {
     phone: "Téléphone",
     phone_placeholder: "Entrez votre numéro de téléphone",
     message: "Message",
-    message_placeholder: "Entrez votre message",
+    message_placeholder: "Saisissez votre message",
     submit: "Envoyer"
 },
 
@@ -111,7 +111,7 @@ member_payments : {
     infraction: "Infractions",
     summary: "Résumé",
     search : {
-            placeholder: "Rechercher par identifiant ou prénom"
+            placeholder: "Rechercher par ID ou prénom"
         },
     id : "Identifiant",
     first_name: "Prénom",
