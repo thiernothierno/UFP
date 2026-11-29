@@ -34,6 +34,13 @@
   table-layout: fixed;
 }
 
+.infraction-table th.current-month-column {
+  background-color: #fff4cc;
+  border-color: #d6a400;
+  color: #333;
+  font-weight: 700;
+}
+
 .custom-input {
   width: 50px;
   height: 30px;

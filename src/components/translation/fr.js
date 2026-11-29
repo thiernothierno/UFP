@@ -1,0 +1,441 @@
+
+const now = new Date();
+const year = now.getFullYear();
+
+const month = now.toLocaleString("fr-FR", { month: "long" });
+const formattedMonth = month.charAt(0).toUpperCase() + month.slice(1);
+
+const fr = {
+
+    // Titre
+    header : {
+        title: "UNION POUR LE PROGRÈS"
+    },
+
+    // Barre de navigation
+    navigation: {
+    home: "Accueil",
+    about: "À propos",
+    event: "Événements",
+    events: {
+        past: "Passés",
+        upcoming: "À venir"
+    },
+    contact: "Contact",
+    donate: "Faire un don",
+    search: {
+        placeholder: "Posez-nous toutes vos questions sur l'UFP"
+    },
+    mode: {
+        dark_mode: "Mode sombre",
+        light_mode: "Mode clair"
+    }
+},
+
+// Page d'accueil
+
+home_page: {
+    title: "Construisons ensemble une fraternité plus forte.",
+    description: "Découvrez les événements ouverts aux membres et aux visiteurs, apprenez-en davantage sur Union for Progress et accédez aux ressources et au soutien destinés aux membres. Découvrez les événements ouverts aux membres et aux visiteurs, apprenez-en davantage sur Union for Progress et accédez aux ressources et au soutien destinés aux membres.",
+    member_login: "Connexion des membres",
+    join_us: "Rejoignez-nous",
+    footer: `©${year} UFP. Tous droits réservés`
+}, 
+
+// Page À propos
+about_page : {
+the_story: ``,
+who_we_are: ``,
+what_we_do: ``,
+our_mission: ``
+},
+
+// Page des événements
+past_event : {
+title: "Découvrez les événements, les rassemblements, les échanges et les moments qui ont rapproché notre communauté.",
+year_selection: "Sélectionnez une année pour voir les événements"
+},
+
+upcoming_event : {
+    title: ``
+},
+
+// Page de contact
+
+contact_page: {
+    title: "Contactez-nous",
+    description: "N'hésitez pas à utiliser le formulaire ou à nous envoyer un e-mail",
+    other_way_to_contact: "Autres moyens de nous contacter",
+    first_name: "Prénom",
+    last_name: "Nom de famille",
+    email : "E-mail",
+    phone: "Téléphone",
+    message: "Message",
+    submit: "Envoyer"
+
+},
+
+// Membres actifs et conseil d'administration
+
+active_home :{
+member_menu : "MENU DES MEMBRES",
+menu : {
+    payment: "Paiements",
+    rules: "Règlements",
+    meeting_and_assistance: "Réunions et assistance",
+    meeting_summary: "Compte rendu des réunions",
+    withdrawal: "Retraits",
+    account: "Compte"
+
+},
+hide_menu : "Masquer le menu des membres",
+show_menu: "Afficher le menu des membres",
+member_home: "Espace membre"
+
+},
+
+
+
+member_payments : {
+    title: "Dossiers des membres",
+    select_year: "Sélectionner une année",
+    payment : "Paiements",
+    infraction: "Infractions",
+    summary: "Résumé",
+    search : {
+            placeholder: "Rechercher par identifiant ou prénom"
+        },
+    id : "Identifiant",
+    first_name: "Prénom",
+    last_name: "Nom de famille",
+
+    all_payments: {
+        monthly_payment : "Cotisation mensuelle",
+        title: "Suivi des cotisations mensuelles",
+        
+        months_and_total : {
+            jan : "Jan",
+            fev : "Fév",
+            mar : "Mar",
+            apr : "Avr",
+            may : "Mai",
+            jun: "Juin",
+            jul: "Juil",
+            aug: "Août",
+            sep: "Sep",
+            oct: "Oct",
+            nov: "Nov",
+            dec: "Déc",
+            y_fee: "Cotisation annuelle",
+            total: "Total",
+            grand_total: "Total général"
+        }
+
+
+
+
+    },
+
+    all_infractions: {
+        infraction: "Infraction",
+        title: "Suivi des infractions des membres",
+        months_and_total : {
+            jan : {
+                month: "Jan",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            fev : {
+                month: "Fév",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            mar : {
+                month: "Mar",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            apr : {
+                month: "Avr",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            may : {
+                month: "Mai",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            jun: {
+                month: "Juin",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            jul: {
+                month: "Juil",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            aug: {
+                month: "Août",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            sep: {
+                month: "Sep",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            oct: {
+                month: "Oct",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            nov: {
+                month: "Nov",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            dec: {
+                month: "Déc",
+                messenger : "MSG",
+                late: "Retard",
+                absence: "Absence"
+            },
+            total: "Total",
+            grand_total: "Total général"
+        }
+    },
+
+      all_summary : {
+        summary: "Résumé",
+        title: "Bilan annuel des membres",
+        missing_payment: "Paiements manquants",
+        total_infraction: "Nombre total d'infractions",
+        total_own : "Total personnel"
+
+    },
+
+
+
+},
+
+// Règles et règlements des membres
+
+all_rules : {
+    topic_1 : "Règles et règlements",
+    topic_2 : "Calendrier des sanctions",
+
+    rules_and_regulation : {
+        title: "Règles et règlements",
+        description: "Sélectionnez une catégorie pour consulter ses règles.",
+        title_social : "Règles de conduite sociale",
+        title_regulations: "Règlements",
+        back_to_rule: "Retour aux règles",
+        add_rule: "Ajouter une règle",
+        create_rule : {  
+                add_new_rule: "Ajouter une nouvelle règle",
+                rule_title: "Titre de la règle",
+                rule_placeholder : "Saisissez le titre de la règle",
+                description: "Description",
+                description_placeholder: "Décrivez la règle",
+                date: "Date d'adoption",
+                adding_rule: "Ajouter la règle",
+                cancelling_rule: "Annuler",
+
+            },  
+        
+
+    },
+    ruling_schedule: {
+        title: "Groupes de membres actifs"
+    },
+},
+
+// Réunions
+
+meetings : { 
+    title : "Détails des réunions du conseil d'administration",
+    select_year: "Sélectionner une année",
+    month: {
+        jan: "Janvier",
+        fev: "Février",
+        mar: "Mars",
+        apr: "Avril",
+        may: "Mai", 
+        jun: "Juin",
+        jul: "Juillet",
+        aug: "Août",
+        sep: "Septembre",
+        oct: "Octobre",
+        nov: "Novembre",
+        dec: "Décembre"
+    },
+
+    create_meeting :{
+        title: `Réunion de ${formattedMonth} ${year}`,
+        description: "Aucun détail concernant la réunion de ce mois n'a été publié.",
+        add_meeting: "+ Ajouter les détails de la réunion",
+        meeting_detail : {
+            title: "Ajouter les détails de la réunion",
+            date: "Date de la réunion",
+            time: "Heure de début",
+            location: "Lieu",
+            topics: "Détails de la réunion",
+            add_topic: "+ Ajouter un point",
+            save: "Enregistrer la réunion",
+            cancel: "Annuler"
+        }
+    }
+
+
+
+},
+
+// Ordre du jour
+
+agenda: {
+    title: "Avez-vous un sujet à partager ?",
+    post_agenda: "Publier votre sujet",
+    create_agenda : {
+        title: "Créer une publication à l'ordre du jour",
+        agenda_proposol: "Proposition à l'ordre du jour",
+        description: "Description",
+        submit: "Soumettre",
+        cancel: "Annuler",
+        edit: "Modifier",
+        delete: "Supprimer"
+    },
+    agenda_suggestion: "Suggestion à l'ordre du jour",
+
+    edit_agenda: {
+        topic: "Modifier la publication à l'ordre du jour",
+        title: "Titre du sujet",
+        description: "Description",
+        save: "Enregistrer les modifications",
+        cancel: "Annuler"
+
+
+    }
+
+},
+
+// Assistance 
+assistance : {
+    title: "Assistance aux membres",
+    description: "Consultez et publiez des demandes d'assistance",
+    assistance_post : "Publier votre demande",
+    create_post: {
+        topic: "Créer une demande d'assistance",
+        title: "Titre de la demande",
+        description: "Description",
+        submit: "Soumettre",
+        cancel: "Annuler",
+        edit: "Modifier",
+        delete: "Supprimer"
+
+    },
+
+    assistance_request: "Demandes d'assistance",
+    edit_assistance: {
+        topic: "Modifier la demande d'assistance",
+        title: "Titre de la demande",
+        description: "Description",
+        save: "Enregistrer les modifications",
+        cancel: "Annuler"
+
+
+    }
+},
+
+// Compte rendu des réunions
+
+meeting_summary: {
+       title : "Compte rendu des réunions",
+    select_year: "Sélectionner une année",
+    month: {
+        jan: "Janvier",
+        fev: "Février",
+        mar: "Mars",
+        apr: "Avril",
+        may: "Mai", 
+        jun: "Juin",
+        jul: "Juillet",
+        aug: "Août",
+        sep: "Septembre",
+        oct: "Octobre",
+        nov: "Novembre",
+        dec: "Décembre"
+    },
+
+    create_summary :{
+        title: `Compte rendu de la réunion de ${formattedMonth} ${year}`,
+        description: "Aucun compte rendu n'a été publié pour ce mois.",
+        add_meeting: "+ Ajouter un compte rendu",
+        summary_detail : {
+            title: "Ajouter un compte rendu de réunion",
+            description: "Détails du compte rendu",
+            add_topic: "+ Ajouter un point",
+            save: "Enregistrer le compte rendu",
+            cancel: "Annuler",
+        }
+    },
+
+    edit_summary: {
+        title: "Modifier le compte rendu de réunion",
+        description: "Détails du compte rendu",
+        remove: "Supprimer",
+        add_topic: "+ Ajouter un point",
+        update: "Mettre à jour le compte rendu",
+        cancel: "Annuler"
+
+
+    }
+},
+
+// Retraits
+
+withdrawal : {
+    title: "Retraits",
+    description: "Ajoutez un retrait ou consultez les opérations enregistrées ci-dessous",
+    date: "Date",
+    receiver: "Bénéficiaire",
+    reason: "Motif",
+    amount: "Montant",
+    add_withdrawal: "Ajouter un retrait",
+
+    submitted_withdrawal: {
+        title: "Retraits enregistrés",
+        year: "Année",
+        placeholder: "Toutes les années",
+        total_withdrawal: "Retraits",
+        total_amount: "MONTANT TOTAL",
+        edit: "Modifier",
+        delete: "Supprimer",
+        save_changes: "Enregistrer les modifications",
+        cancel: "Annuler"
+    }
+},
+
+// Compte
+
+account : {
+    name: "Nom",
+    member_number: "Numéro de membre",
+    sign_out: "Se déconnecter"
+}
+
+    
+};
+
+export default fr;

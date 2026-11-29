@@ -108,6 +108,7 @@ const mapPaymentRecord = (record) => ({
   member_number: record.member_number,
   First_Name: record.first_name ?? "",
   Last_Name: record.last_name ?? "",
+  annualFeeEligible: record.annual_fee_eligible === true,
   ...Object.fromEntries(
     paymentMonths.map((month) => [
       month,
@@ -165,7 +166,7 @@ const PaymentStatus = () => {
     const { data, error } = await supabase
       .from("member_payment_records_view")
       .select(
-        "member_id, member_number, first_name, last_name, payment_year, jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec, y_fee",
+        "member_id, member_number, first_name, last_name, payment_year, jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec, y_fee, annual_fee_eligible",
       )
       .eq("payment_year", year)
       .order("member_number", { ascending: true });
@@ -576,6 +577,7 @@ const PaymentStatus = () => {
         <PaymentSummaryPage
           paymentRows={currentYearData.payments}
           infractionRows={currentYearData.infractions}
+          year={selectedYear}
         />
       )}
     </div>

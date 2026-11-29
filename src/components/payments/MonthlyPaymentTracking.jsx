@@ -32,6 +32,7 @@ const MonthlyPaymentTracking = ({
 }) => {
   // state variable to hold specific user
   const [searchTerm, setSearchTerm] = useState("");
+  const [currentMonth] = useState(() => months[new Date().getMonth()]);
 
   // function that handle individual cell without affect others.
   const handleMonthlyFee = (id, month, value) => {
@@ -42,7 +43,7 @@ const MonthlyPaymentTracking = ({
     );
   };
 
-  // function that calculate the total amount owned by each member
+  // function that calculate the total amount paid by each member
   const calculateTotal = (row) => {
     return months.reduce((total, month) => {
       return total + (Number(row[month]) || 0);
@@ -86,7 +87,16 @@ const MonthlyPaymentTracking = ({
                 <th>First Name</th>
                 <th>Last Name</th>
                 {months.map((month) => (
-                  <th key={month}>{month}</th>
+                  <th
+                    className={
+                      month === currentMonth
+                        ? "current-month-column"
+                        : undefined
+                    }
+                    key={month}
+                  >
+                    {month}
+                  </th>
                 ))}
                 <th>Total</th>
               </tr>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./summary.css";
 
 const paymentMonths = [
@@ -33,6 +33,9 @@ const infractionMonths = [
 ];
 
 const categories = ["MSG", "Late", "Absence"];
+const MONTHLY_PAYMENT_AMOUNT = 30;
+const ANNUAL_FEE_AMOUNT = 50;
+const LATE_ANNUAL_FEE_AMOUNT = 100;
 
 const currency = (amount) =>
   amount.toLocaleString("en-US", {
@@ -40,10 +43,25 @@ const currency = (amount) =>
     currency: "USD",
   });
 
-const PaymentSummary = ({ paymentRows, infractionRows }) => {
+const PaymentSummary = ({ paymentRows, infractionRows, year }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [today, setToday] = useState(() => new Date());
 
-  // Calculate payment total for each member
+  useEffect(() => {
+    const nextDay = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + 1,
+    );
+    const timerId = window.setTimeout(
+      () => setToday(new Date()),
+      nextDay.getTime() - today.getTime(),
+    );
+
+    return () => window.clearTimeout(timerId);
+  }, [today]);
+
+  // Calculate total payment for each member
   const calculatePaymentTotal = (row) => {
     return paymentMonths.reduce(
       (total, month) => total + (Number(row[month]) || 0),
@@ -65,6 +83,43 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
     }, 0);
   };
 
+  // Calculate monthly past due.
+  const getMonthsPastDue = () => {
+    if (year < today.getFullYear()) return infractionMonths.length;
+    if (year > today.getFullYear()) return 0;
+
+    return infractionMonths.filter(
+      (_, monthIndex) => today >= new Date(year, monthIndex + 1, 1),
+    ).length;
+  };
+
+  const monthsPastDue = getMonthsPastDue();
+
+  // Calculate missing payment
+  const calculateMissingPayment = (row) =>
+    paymentMonths
+      .slice(0, monthsPastDue)
+      .reduce(
+        (total, month) =>
+          total +
+          (row[month] == null || row[month] === ""
+            ? MONTHLY_PAYMENT_AMOUNT
+            : 0),
+        0,
+      );
+
+  // Calculate unpaid annual fee
+  const calculateUnpaidAnnualFee = (row) => {
+    const isEligible = row.annualFeeEligible === true;
+    const isUnpaid = row.Y_fee == null || row.Y_fee === "";
+
+    if (!isEligible || !isUnpaid || year > today.getFullYear()) return 0;
+
+    return today >= new Date(year, 11, 1)
+      ? LATE_ANNUAL_FEE_AMOUNT
+      : ANNUAL_FEE_AMOUNT;
+  };
+
   // Match members and calculate their combined totals
   const summaryRows = paymentRows.map((paymentRow) => {
     const infractionRow = infractionRows.find(
@@ -72,6 +127,8 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
     );
 
     const paymentTotal = calculatePaymentTotal(paymentRow);
+    const missingPayment = calculateMissingPayment(paymentRow);
+    const unpaidAnnualFee = calculateUnpaidAnnualFee(paymentRow);
 
     const infractionTotal = infractionRow
       ? calculateInfractionTotal(infractionRow)
@@ -79,8 +136,10 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
     return {
       ...paymentRow,
       paymentTotal,
+      missingPayment,
+      unpaidAnnualFee,
       infractionTotal,
-      combinedTotal: paymentTotal + infractionTotal,
+      combinedTotal: missingPayment + unpaidAnnualFee + infractionTotal,
     };
   });
 
@@ -92,9 +151,20 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
         .includes(searchTerm.trim().toLowerCase()) ||
       row.First_Name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
   );
+
   // Calculate grand totals
-  const grandPaymentTotal = filteredRows.reduce(
+  const grandPaidTotal = filteredRows.reduce(
     (total, row) => total + row.paymentTotal,
+    0,
+  );
+
+  const grandMissingPaymentTotal = filteredRows.reduce(
+    (total, row) => total + row.missingPayment,
+    0,
+  );
+
+  const grandUnpaidAnnualFeeTotal = filteredRows.reduce(
+    (total, row) => total + row.unpaidAnnualFee,
     0,
   );
 
@@ -103,7 +173,8 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
     0,
   );
 
-  const grandCombinedTotal = grandPaymentTotal + grandInfractionTotal;
+  const grandCombinedTotal =
+    grandMissingPaymentTotal + grandUnpaidAnnualFeeTotal + grandInfractionTotal;
 
   return (
     <div>
@@ -123,7 +194,9 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
               <th>ID</th>
               <th>First Name</th>
               <th>Last Name</th>
-              <th>Missing Payment</th>
+              <th>Total Paid</th>
+              <th>Total Missing Payment</th>
+              <th>Unpaid Annual Fee</th>
               <th>Total Infraction</th>
               <th>Total Own</th>
             </tr>
@@ -138,6 +211,10 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
 
                 <td>{currency(row.paymentTotal)}</td>
 
+                <td>{currency(row.missingPayment)}</td>
+
+                <td>{currency(row.unpaidAnnualFee)}</td>
+
                 <td>{currency(row.infractionTotal)}</td>
 
                 <td>
@@ -151,7 +228,11 @@ const PaymentSummary = ({ paymentRows, infractionRows }) => {
             <tr>
               <th colSpan="3">Grand Total</th>
 
-              <th>{currency(grandPaymentTotal)}</th>
+              <th>{currency(grandPaidTotal)}</th>
+
+              <th>{currency(grandMissingPaymentTotal)}</th>
+
+              <th>{currency(grandUnpaidAnnualFeeTotal)}</th>
 
               <th>{currency(grandInfractionTotal)}</th>
 

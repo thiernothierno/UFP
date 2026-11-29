@@ -123,7 +123,12 @@ select
   payment.oct,
   payment.nov,
   payment.dec,
-  payment.y_fee
+  payment.y_fee,
+  coalesce(
+    member.status = 'active'
+      and member.role in ('member', 'board'),
+    false
+  ) as annual_fee_eligible
 from public.members as member
 cross join lateral generate_series(
   extract(year from current_date)::integer,

@@ -309,10 +309,127 @@ agenda: {
         agenda_proposol: "Agenda Proposal",
         description: "Description",
         submit: "Submit ",
-        cancel: "Cancel"
+        cancel: "Cancel",
+        edit: "Edit",
+        delete: "Delete"
     },
-    agenda_suggestion: "Agenda Suggestion"
+    agenda_suggestion: "Agenda Suggestion",
 
+    edit_agenda: {
+        topic: "Edit Agenda Post",
+        title: "Agenda Title",
+        description: "Description",
+        save: "Save Changes",
+        cancel: "Cancel"
+
+
+    }
+
+},
+
+// Assistance 
+assistance : {
+    title: "Member Assistance",
+    description: "View and post assistance requests",
+    assistance_post : "Post Your Inquiry",
+    create_post: {
+        topic: "Create Assistance Post",
+        title: "Assistance Title",
+        description: "Description",
+        submit: "Submit",
+        cancel: "Cancel",
+        edit: "Edit",
+        delete: "Delete"
+
+    },
+
+    assistance_request: "Assistance Requests",
+    edit_assistance: {
+        topic: "Edit Assistance Post",
+        title: "Assistance Title",
+        description: "Description",
+        save: "Save Changes",
+        cancel: "Cancel"
+
+
+    }
+},
+
+// Meeting Summary
+
+meeting_summary: {
+       title : "Meeting Summary",
+    select_year: "Select Year",
+    month: {
+        jan: "January",
+        fev: "February",
+        mar: "March",
+        apr: "April",
+        may: "May", 
+        jun: "June",
+        jul: "July",
+        aug: "August",
+        sep: "September",
+        oct: "October",
+        nov: "November",
+        dec: "December"
+    },
+
+    create_summary :{
+        title: `${month} ${year} Meeting Summary`,
+        description: "No summary has been posted for this month.",
+        add_meeting: "+ Add Summary",
+        summary_detail : {
+            title: "Add Meeting Summary",
+            description: "Summary Details",
+            add_topic: "+ Add Bullet Point",
+            save: "Save Summary",
+            cancel: "Cancel",
+        }
+    },
+
+    edit_summary: {
+        title: "Edit Meeting Summary",
+        description: "Summary Details",
+        remove: "Remove",
+        add_topic: "+ Add Bullet Point",
+        update: "Update Summary",
+        cancel: "Cancel"
+
+
+    }
+},
+
+// Withdrawal
+
+withdrawal : {
+    title: "Withdrawals",
+    description: "Add a withdrawal or review the submitted records below",
+    date: "Date",
+    receiver: "Receiver",
+    reason: "Reason",
+    amount: "Amount",
+    add_withdrawal: "Add withdrawal",
+
+    submitted_withdrawal: {
+        title: "Submitted withdrawals",
+        year: "Year",
+        placeholder: "All years",
+        total_withdrawal: "Withdrawals",
+        total_amount: "TOTAL AMOUNT",
+        edit: "Edit",
+        delete: "Delete",
+        save_changes: "Save changes",
+        cancel: "Cancel"
+    }
+},
+
+// Account
+
+account : {
+    name: "Name",
+    member_number: "Member number",
+    sign_out: "Sign out"
 }
 
     

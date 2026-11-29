@@ -32,6 +32,7 @@ const Infractions = ({
 }) => {
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
+  const [currentMonth] = useState(() => months[new Date().getMonth()]);
 
   // Update an individual infraction
   const handleChange = (id, month, category, value) => {
@@ -114,7 +115,15 @@ const Infractions = ({
                   <th rowSpan="2">Last Name</th>
 
                   {months.map((month) => (
-                    <th key={month} colSpan="3">
+                    <th
+                      className={
+                        month === currentMonth
+                          ? "current-month-column"
+                          : undefined
+                      }
+                      key={month}
+                      colSpan="3"
+                    >
                       {month}
                     </th>
                   ))}
@@ -125,7 +134,11 @@ const Infractions = ({
                 <tr>
                   {months.map((month) =>
                     categories.map((category) => (
-                      <th key={`${month}_${category}`}>{category}</th>
+                      <th
+                        key={`${month}_${category}`}
+                      >
+                        {category}
+                      </th>
                     )),
                   )}
                 </tr>

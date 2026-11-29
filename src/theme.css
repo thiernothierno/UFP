@@ -100,7 +100,9 @@ html[data-theme="dark"] .add-assistance-button,
 html[data-theme="dark"] .add-rules,
 html[data-theme="dark"] .back-to-rules,
 html[data-theme="dark"] .rules-category,
-html[data-theme="dark"] .month-button.current-month:not(.active) {
+html[data-theme="dark"] .month-button.current-month:not(.active),
+html[data-theme="dark"] .payment-table th.current-month-column,
+html[data-theme="dark"] .infraction-table th.current-month-column {
   border-color: var(--theme-border);
   background-color: var(--theme-surface-raised);
   color: var(--theme-text);
