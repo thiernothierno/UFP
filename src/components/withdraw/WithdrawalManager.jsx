@@ -4,6 +4,7 @@ import WithdrawalForm from "./WithdrawalForm";
 import supabase from "../../lib/supabase";
 import { useMember } from "../member-home-page/MemberContext";
 import { can } from "../../data/userPermission";
+import { useLanguage } from "../context/LanguageContext";
 
 // Owns withdrawal records and connects the form actions to the displayed data.
 const WithdrawalManager = () => {
@@ -19,6 +20,7 @@ const WithdrawalManager = () => {
   const [deleteError, setDeleteError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     let isCurrent = true;
@@ -208,9 +210,7 @@ const WithdrawalManager = () => {
         />
       )}
       {isLoading && <p role="status">Loading withdrawals...</p>}
-      {loadError && (
-        <p role="alert">Could not load withdrawals: {loadError}</p>
-      )}
+      {loadError && <p role="alert">Could not load withdrawals: {loadError}</p>}
       {deleteError && (
         <p role="alert">Could not delete withdrawal: {deleteError}</p>
       )}

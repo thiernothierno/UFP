@@ -115,7 +115,7 @@ member_payments : {
         },
     id : "Identifiant",
     first_name: "Prénom",
-    last_name: "Nom de famille",
+    last_name: "Nom ",
 
     all_payments: {
         monthly_payment : "Cotisation mensuelle",
@@ -147,7 +147,7 @@ member_payments : {
 
     all_infractions: {
         infraction: "Infraction",
-        title: "Suivi des infractions des membres",
+        title: "Suivi des infractions mensuelles",
         months_and_total : {
             jan : {
                 month: "Jan",
@@ -250,7 +250,7 @@ all_rules : {
     rules_and_regulation : {
         title: "Règles et règlements",
         description: "Sélectionnez une catégorie pour consulter ses règles.",
-        title_social : "Règles de conduite sociale",
+        title_social : "Règles sociale",
         title_regulations: "Règlements",
         back_to_rule: "Retour aux règles",
         add_rule: "Ajouter une règle",

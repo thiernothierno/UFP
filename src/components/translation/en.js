@@ -147,7 +147,7 @@ member_payments : {
 
     all_infractions: {
         infraction: "Infraction",
-        title: "Member Infraction Tracking",
+        title: "Monthly Infraction Tracking",
         months_and_total : {
             jan : {
                 month: "Jan",
