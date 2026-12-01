@@ -7,7 +7,7 @@ import "./schedule.css";
 const board_member = ["amad", "bebe", "cantona", "david"];
 
 // List of regular members
-const regular_member_NY = [
+const regular_member_NY = [  
   "emanuel",
   "frank",
   "geoge",
@@ -31,14 +31,14 @@ const regular_member_NY = [
 ];
 
 // Randomly select a name and remove it from the original list
-function random_name(data) {
+const random_name = (data) => {
   const index = Math.floor(Math.random() * data.length);
   return data.splice(index, 1)[0];
 }
 
 // Create group
 
-function create_groups() {
+const create_groups = () => {
   const boardMembers = [...board_member];
   console.log("board members", boardMembers);
 

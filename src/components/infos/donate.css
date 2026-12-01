@@ -1,7 +1,44 @@
-.main-content {
-  margin: 40px;
+/* .donate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
 }
 
+.donate-info {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.donate-item {
+  padding: 24px;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+}
+
+.donate-item h2 {
+  margin: 0 0 16px;
+}
+
+.donate-item p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  line-height: 1.5;
+} */
+
+/* .donate-item svg {
+  flex: 0 0 auto;
+  color: #555;
+} */
+
+/*
 .about-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -32,4 +69,4 @@
   .about-grid {
     grid-template-columns: 1fr;
   }
-}
+} */

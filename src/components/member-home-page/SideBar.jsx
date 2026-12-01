@@ -36,6 +36,15 @@ const navigationItems = [
     label: "Withdrawal",
     links: [{ label: "Withdrawal", to: "/user-login/withdrawal" }],
   },
+  // {
+  //   label: "UFP Membership Agreement",
+  //   links: [
+  //     {
+  //       label: "Membership",
+  //       to: "https://docs.google.com/document/d/1qR_DgCPdFVM3dMdtPQyuhf0rreUtRG3zRjtmSj-ww3I/edit?usp=sharing",
+  //     },
+  //   ],
+  // },
   {
     label: "Account",
     links: [],

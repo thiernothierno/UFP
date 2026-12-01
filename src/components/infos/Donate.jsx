@@ -1,4 +1,8 @@
 import { useLocation } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
+import PhoneIcon from "@mui/icons-material/Phone";
+import EmailIcon from "@mui/icons-material/Email";
+import FacebookIcon from "@mui/icons-material/Facebook";
 
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
@@ -6,31 +10,14 @@ import Footer from "../navigation/Footer";
 const Donate = () => {
   const { state } = useLocation();
   const isMemberView = state?.memberView === true;
+  const { t } = useLanguage();
 
   return (
     <div className="page-container">
       <Header isMemberView={isMemberView} />
 
       {/* Main content */}
-      <main className="main-content">
-        {/* Your website content goes here */}
-        {/* <div class="about-grid">
-          <div class="about-item">
-            <h2>Who We Are</h2>
-            <p>donation page</p>
-          </div>
-
-          <div class="about-item">
-            <h2>What We Do</h2>
-            <p></p>
-          </div>
-
-          <div class="about-item">
-            <h2>Our Mission</h2>
-            <p></p>
-          </div>
-        </div> */}
-      </main>
+      <main className="main-content"></main>
 
       <Footer />
     </div>
