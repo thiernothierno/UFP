@@ -57,7 +57,10 @@ const Home = () => {
                 Explore events open to members and visitors, learn about Union
                 for Progress, and find member resources and support. Explore
                 events open to members and visitors, learn about Union for
-                Progress, and find member resources and support.
+                Progress, and find member resources and support. Lorem ipsum
+                dolor sit amet consectetur adipisicing elit. Fugit magni labore
+                at autem delectus modi facere quam dolorem doloribus non ab quas
+                dignissimos dolorum impedit, quis obcaecati. Illum, iste ipsam.
               </p>
             </div>
             <div className="home-actions">
@@ -77,6 +80,16 @@ const Home = () => {
               src={workImages[imageIndex].src}
               alt={workImages[imageIndex].alt}
             />
+            <p className="image-description">
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore,
+              explicabo in sunt beatae quia reiciendis nemo doloribus deleniti
+              quod. Odio repellat repudiandae possimus error accusantium saepe
+              ducimus dolorum, ipsum sit? Lorem ipsum dolor sit amet consectetur
+              adipisicing elit. Autem deleniti quam expedita! Nemo illo ex dolor
+              maiores at doloribus, aperiam temporibus, quidem enim earum eos
+              iure totam aliquid mollitia accusantium. Lorem ipsum dolor sit,
+              amet consectetur adipisicing elit.
+            </p>
           </div>
         </div>
 

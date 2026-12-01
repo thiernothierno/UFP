@@ -53,6 +53,16 @@
   text-align: center;
 }
 
+.image-description {
+  color: #16db93;
+  margin: 20px 0 16px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
+  text-align: center;
+  text-indent: 20px;
+}
 .home-copy p {
   color: #444;
   margin: 0 0 16px;
