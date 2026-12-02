@@ -21,6 +21,9 @@
   margin-top: 20px;
 } */
 
+/* .rules-title {
+  color: yellow;
+} */
 .rules-toolbar {
   display: flex;
   justify-content: space-between;
@@ -155,6 +158,17 @@
 
 .rule-actions {
   margin-top: 12px;
+}
+
+.rules-grid h3 {
+  color: brown;
+}
+
+.rules-grid p {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
 }
 
 .rules-grid {
