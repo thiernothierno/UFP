@@ -4,21 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
 import { useLanguage } from "../context/LanguageContext";
-
-const workImages = [
-  {
-    src: "/member-photo.jpeg",
-    alt: "Community members gathered for a meeting",
-  },
-  {
-    src: "/member-photo1.jpeg",
-    alt: "Community members at a gathering",
-  },
-  {
-    src: "/barbecue-place.jpeg",
-    alt: "Outdoor community gathering space",
-  },
-];
+import workImages from "../../data/workImages";
 
 const Home = () => {
   const { t } = useLanguage();
@@ -81,34 +67,10 @@ const Home = () => {
               alt={workImages[imageIndex].alt}
             />
             <p className="image-description">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore,
-              explicabo in sunt beatae quia reiciendis nemo doloribus deleniti
-              quod. Odio repellat repudiandae possimus error accusantium saepe
-              ducimus dolorum, ipsum sit? Lorem ipsum dolor sit amet consectetur
-              adipisicing elit. Autem deleniti quam expedita! Nemo illo ex dolor
-              maiores at doloribus, aperiam temporibus, quidem enim earum eos
-              iure totam aliquid mollitia accusantium. Lorem ipsum dolor sit,
-              amet consectetur adipisicing elit.
+              {workImages[imageIndex].description}
             </p>
           </div>
         </div>
-
-        {/* <div className="image-marquee">
-          <div className="image-track">
-            <img src="/member-photo.jpeg" alt="" />
-            <img src="/member-photo1.jpeg" alt="" />
-            <img src="/barbecue-place.jpeg" alt="" />
-            <img src="/member-photo1.jpeg" alt="" />
-            <img src="/member-photo.jpeg" alt="" />
-            <img src="/barbecue-place.jpeg" alt="" />
-            <img src="/member-photo.jpeg" alt="" />
-            <img src="/member-photo1.jpeg" alt="" />
-            <img src="/barbecue-place.jpeg" alt="" />
-            <img src="/member-photo1.jpeg" alt="" />
-            <img src="/member-photo.jpeg" alt="" />
-            <img src="/barbecue-place.jpeg" alt="" />
-          </div>
-        </div> */}
       </main>
 
       {/* Footer */}
