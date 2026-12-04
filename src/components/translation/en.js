@@ -41,6 +41,24 @@ home_page: {
     footer: `©${year} UFP. All rights reserved`
 }, 
 
+// Login Page
+
+login_page: {
+    login: "Login",
+    reset_password: "Reset Password",
+    email_placeholder: "Enter your email",
+    password_placeholder: "Enter your password"
+
+},
+
+// Password RESETTING PAGE
+password_reset : {
+    reset_link: "Submit",
+    email_placeholder: "Enter your email",
+    set_message: "If an account exists for that email, a password reset link has been sent.",
+
+},
+
 // About Page
 about_page : {
 the_story: "The Story",

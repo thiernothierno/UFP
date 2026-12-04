@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
 import "./setPassword.css";
 import supabase from "../../lib/supabase";
@@ -12,6 +13,7 @@ const SetPasswordForm = () => {
   });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -75,7 +77,9 @@ const SetPasswordForm = () => {
 
       navigate("/member-login", {
         replace: true,
-        state: { message: "Password updated. Please sign in with your new password." },
+        state: {
+          message: "Password updated. Please sign in with your new password.",
+        },
       });
     } catch (submitError) {
       setError(

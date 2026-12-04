@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 import "./loginForm.css";
 
 const LoginForm = () => {
@@ -8,6 +9,7 @@ const LoginForm = () => {
   const [inputs, setInputs] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -85,7 +87,7 @@ const LoginForm = () => {
         name="email"
         value={inputs.email}
         onChange={handleChange}
-        placeholder="Email"
+        placeholder={t.login_page.email_placeholder}
         required
       />
 
@@ -94,7 +96,7 @@ const LoginForm = () => {
         name="password"
         value={inputs.password}
         onChange={handleChange}
-        placeholder="Password"
+        placeholder={t.login_page.password_placeholder}
         required
       />
 
@@ -106,10 +108,10 @@ const LoginForm = () => {
           className="login-form-buttons"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Signing in..." : "Login"}
+          {isSubmitting ? "Signing in..." : t.login_page.login}
         </button>
         <Link to="/reset-password" className="login-form-buttons">
-          Reset Password
+          {t.login_page.reset_password}
         </Link>
       </div>
     </form>

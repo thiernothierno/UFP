@@ -1,5 +1,6 @@
 import { useState } from "react";
 import supabase from "../../lib/supabase";
+import { useLanguage } from "../context/LanguageContext";
 import "./reset.css";
 
 const ResetForm = () => {
@@ -7,6 +8,7 @@ const ResetForm = () => {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -30,7 +32,7 @@ const ResetForm = () => {
 
       setMessage(
         // Use the same response whether or not the email matches an account.
-        "If an account exists for that email, a password reset link has been sent.",
+        t.password_reset.set_message,
       );
     } catch (resetError) {
       setError(
@@ -54,7 +56,7 @@ const ResetForm = () => {
           setError("");
           setMessage("");
         }}
-        placeholder="Enter your email"
+        placeholder={t.password_reset.email_placeholder}
         autoComplete="email"
         required
       />
@@ -68,7 +70,7 @@ const ResetForm = () => {
           className="reset-form-buttons"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Sending..." : "Send reset link"}
+          {isSubmitting ? "Sending..." : t.password_reset.reset_link}
         </button>
       </div>
     </form>

@@ -42,6 +42,20 @@ home_page: {
     footer: `©${year} UFP. Tous droits réservés`
 }, 
 
+// Page de Connexion
+login_page: {
+    login: "Connexion",
+    reset_password: "Réinitialiser le mot de pass",
+    email_placeholder: "Entrez votre adresse e-mail",
+    password_placeholder: "Entrez votre mot de passe"
+},
+
+password_reset: {
+    reset_link: "Envoyer",
+    email_placeholder: "Entrez votre adresse e-mail",
+    set_message: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation du mot de passe a été envoyé.",
+},
+
 // Page À propos
 about_page : {
   the_story: "L'histoire",
