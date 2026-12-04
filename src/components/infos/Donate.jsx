@@ -1,11 +1,8 @@
 import { useLocation } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
-import PhoneIcon from "@mui/icons-material/Phone";
-import EmailIcon from "@mui/icons-material/Email";
-import FacebookIcon from "@mui/icons-material/Facebook";
-
+import "./donate.css";
 import Header from "../navigation/Header";
 import Footer from "../navigation/Footer";
+import { useLanguage } from "../context/LanguageContext";
 
 const Donate = () => {
   const { state } = useLocation();
@@ -16,8 +13,40 @@ const Donate = () => {
     <div className="page-container">
       <Header isMemberView={isMemberView} />
 
-      {/* Main content */}
-      <main className="main-content"></main>
+      <main className="main-content">
+        <section className="donate-page" aria-labelledby="donate-title">
+          <div className="donate-heading">
+            {/* <p className="donate-eyebrow">Make a difference</p> */}
+            <h1 id="donate-title">{t.donate.title}</h1>
+          </div>
+
+          <div className="donate-cards">
+            <article className="donate-card">
+              <span className="donate-card-label">{t.donate.option_1}</span>
+              <h2>{t.donate.zelle_title}</h2>
+              <p>{t.donate.zelle_description}</p>
+              <a className="donate-email" href="mailto:ufp@gmail.com">
+                ufp@gmail.com
+              </a>
+            </article>
+
+            <article className="donate-card donate-qr-card">
+              <span className="donate-card-label">{t.donate.option_2}</span>
+              <h2>{t.donate.qr_code_title}</h2>
+              <div
+                className="donate-qr-placeholder"
+                role="img"
+                aria-label="QR code will be added here"
+              >
+                <span>{t.donate.qr_code_placeholder}</span>
+              </div>
+              <p>{t.donate.qr_code_description}</p>
+            </article>
+          </div>
+
+          <p className="donate-thank-you">{t.donate.thank_you_note}</p>
+        </section>
+      </main>
 
       <Footer />
     </div>

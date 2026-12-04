@@ -65,6 +65,12 @@ const Home = () => {
             <img
               src={workImages[imageIndex].src}
               alt={workImages[imageIndex].alt}
+              style={{
+                objectFit: workImages[imageIndex].objectFit || "cover",
+                objectPosition:
+                  workImages[imageIndex].objectPosition || "center",
+                marginTop: workImages[imageIndex].marginTop,
+              }}
             />
             <p className="image-description">
               {workImages[imageIndex].description}

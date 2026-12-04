@@ -83,6 +83,22 @@ contact_page: {
 
 },
 
+
+// Donate Page
+
+donate : {
+    title: "Support Our Community",
+    option_1: "OPTION 1",
+    option_2: "OPTION 2", 
+    zelle_title: "Donate with Zelle",
+    zelle_description: "Send your contribution to: ",
+    qr_code_title: "Scan to Donate",
+    qr_code_placeholder: "QR code will be added here",
+    qr_code_description: "Scan the QR code with your phone to make a donation",
+    thank_you_note: "Thank you for your generosity and for supporting our community."
+
+},
+
 // Active member and board
 
 active_member :{

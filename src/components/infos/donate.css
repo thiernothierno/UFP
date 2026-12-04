@@ -1,72 +1,110 @@
-/* .donate-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 48px;
-  max-width: 1100px;
+.donate-page {
+  max-width: 1000px;
   margin: 0 auto;
-  align-items: start;
+  padding: 48px 24px 56px;
+  color: #23332c;
 }
 
-.donate-info {
+.donate-heading {
+  margin-top: -70px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.donate-eyebrow {
+  margin: 0 0 10px;
+  color: #39734f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.donate-heading h1 {
+  margin: 0;
+  color: darkgreen;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+.donate-cards {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  align-content: start;
 }
 
-.donate-item {
-  padding: 24px;
-  border: 1px solid #e2e2e2;
-  border-radius: 12px;
+.donate-card {
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid #e2ebe4;
+  border-radius: 16px;
   background-color: #fff;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+  box-shadow: 0 8px 24px rgb(32 75 53 / 8%);
+  text-align: center;
 }
 
-.donate-item h2 {
-  margin: 0 0 16px;
+.donate-card-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #39734f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.donate-item p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 12px 0 0;
-  line-height: 1.5;
-} */
+.donate-card h2 {
+  margin: 0 0 12px;
+  color: #204b35;
+  font-size: 1.5rem;
+}
 
-/* .donate-item svg {
-  flex: 0 0 auto;
-  color: #555;
-} */
+.donate-card p {
+  margin: 0;
+  color: #59665f;
+  line-height: 1.6;
+}
 
-/*
-.about-grid {
+.donate-email {
+  display: inline-block;
+  margin-top: 12px;
+  color: #24633d;
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+
+.donate-qr-placeholder {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-  max-width: 1200px;
-  margin: 0 auto;
+  min-height: 190px;
+  margin: 20px 0;
+  place-items: center;
+  border: 2px dashed #b6cbbd;
+  border-radius: 12px;
+  background-color: #f6faf7;
+  color: #65756a;
 }
 
-.about-item h2 {
-  font-size: 24px;
-  margin-bottom: 16px;
-}
-
-.about-item p {
-  font-size: 16px;
-  line-height: 1.8;
-  text-align: left;
-  text-indent: 20px;
-}
-
-@media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.donate-thank-you {
+  margin: 32px 0 0;
+  color: darkgreen;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
 }
 
 @media (max-width: 700px) {
-  .about-grid {
+  .donate-page {
+    padding: 36px 16px 44px;
+  }
+
+  .donate-cards {
     grid-template-columns: 1fr;
   }
-} */
+
+  .donate-card {
+    padding: 26px 20px;
+  }
+}

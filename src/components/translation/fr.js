@@ -83,6 +83,19 @@ contact_page: {
     submit: "Envoyer"
 },
 
+// page de donation
+donate: {
+    title: "Soutenez notre communauté",
+    option_1: "OPTION 1",
+    option_2: "OPTION 2",
+    zelle_title: "Faire un don avec Zelle",
+    zelle_description: "Envoyez votre contribution à: ",
+    qr_code_title: "Scannez pour faire un don",
+    qr_code_placeholder: "Le code QR sera ajouté ici",
+    qr_code_description: "Scannez le code QR avec votre téléphone pour faire un don.",
+    thank_you_note: "Merci pour votre générosité et votre soutien à notre communauté."
+},
+
 // Membres actifs et conseil d'administration
 
 active_member :{
