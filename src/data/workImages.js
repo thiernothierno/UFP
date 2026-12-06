@@ -11,12 +11,15 @@ const workImages = [
     description:
       "Image2 Description: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore",
   },
-  // {
-  //   src: "/barbecue-place.jpeg",
-  //   alt: "Outdoor community gathering space",
-  //   description:
-  //     "Image3 Description: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore ",
-  // },
+  {
+    src: "/forage-Gambia.jpg",
+    alt: "Outdoor community gathering space",
+    objectFit: "contain",
+    objectPosition: "center",
+    marginTop: "0",
+    description:
+      "Image3 Description: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore ",
+  },
   {
     src: "/member-photo.jpg",
     alt: "Outdoor community gathering space",

@@ -26,7 +26,7 @@ const Donate = () => {
               <h2>{t.donate.zelle_title}</h2>
               <p>{t.donate.zelle_description}</p>
               <a className="donate-email" href="mailto:ufp@gmail.com">
-                ufp@gmail.com
+                ufprogress@gmail.com
               </a>
             </article>
 
@@ -38,7 +38,13 @@ const Donate = () => {
                 role="img"
                 aria-label="QR code will be added here"
               >
-                <span>{t.donate.qr_code_placeholder}</span>
+                {/* <span>{t.donate.qr_code_placeholder}</span> */}
+                <img
+                  src="./ufp-zelle-qr-code.jpg"
+                  alt="zelle-qr-code"
+                  width="200"
+                  height="200"
+                />
               </div>
               <p>{t.donate.qr_code_description}</p>
             </article>
