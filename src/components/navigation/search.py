@@ -59,7 +59,6 @@ index = faiss.IndexFlatL2(dim)
 # print(index.is_trained)
 index.add(np.float32(embeds))
 
-# Search 
 
 def search(query, number_of_results=3):
     query_embed = co.embed(texts=[query],

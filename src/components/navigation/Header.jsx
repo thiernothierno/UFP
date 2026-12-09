@@ -30,7 +30,7 @@ const Header = ({ isMemberView = false }) => {
       return;
     }
 
-    setQuery("");
+    setQuery(" ");
     setIsSearching(true);
     try {
       const response = await fetch(`${RAG_API_URL}/ask`, {
