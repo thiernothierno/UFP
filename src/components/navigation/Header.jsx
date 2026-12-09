@@ -6,8 +6,7 @@ import { useTheme } from "../../themeContext";
 import { useLanguage } from "../context/LanguageContext";
 import "./header.css";
 
-const RAG_API_URL =
-  import.meta.env.VITE_RAG_API_URL || "http://127.0.0.1:8000";
+const RAG_API_URL = import.meta.env.VITE_RAG_API_URL || "http://127.0.0.1:8000";
 
 const Header = ({ isMemberView = false }) => {
   const { pathname } = useLocation();
@@ -31,6 +30,7 @@ const Header = ({ isMemberView = false }) => {
       return;
     }
 
+    setQuery("");
     setIsSearching(true);
     try {
       const response = await fetch(`${RAG_API_URL}/ask`, {
@@ -54,7 +54,9 @@ const Header = ({ isMemberView = false }) => {
     } catch (error) {
       console.error("RAG search failed:", error);
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred.";
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred.";
       window.alert(`Unable to get an answer: ${message}`);
     } finally {
       setIsSearching(false);

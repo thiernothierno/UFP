@@ -80,7 +80,7 @@ def search(query, number_of_results=3):
 app = FastAPI()
 frontend_origins = os.getenv(
     "FRONTEND_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173",
+    "http://localhost:5173,http://127.0.0.1:5173,https://main.dr9gx9ipvfo6y.amplifyapp.com",
 )
 app.add_middleware(
     CORSMiddleware,
