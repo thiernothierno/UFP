@@ -31,7 +31,7 @@ const Contact = () => {
               </p>
               <p>
                 <EmailIcon />
-                ufp@gmail.com
+                ufprogress@gmail.com
               </p>
             </div>
             <div className="contact-item">

@@ -1,0 +1,9 @@
+cohere
+numpy
+pandas
+tqdm
+faiss-cpu
+fastapi
+uvicorn
+pydantic
+python-dotenv

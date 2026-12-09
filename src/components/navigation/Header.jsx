@@ -1,9 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import EventsDropdown from "../navigation/EventsDropdown";
 import { useTheme } from "../../themeContext";
 import { useLanguage } from "../context/LanguageContext";
 import "./header.css";
+
+const RAG_API_URL =
+  import.meta.env.VITE_RAG_API_URL || "http://127.0.0.1:8000";
 
 const Header = ({ isMemberView = false }) => {
   const { pathname } = useLocation();
@@ -14,6 +18,48 @@ const Header = ({ isMemberView = false }) => {
     : pathname === "/";
 
   const { t, language, changeLanguage } = useLanguage();
+
+  const [query, setQuery] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
+
+  const handleSearch = async (event) => {
+    event.preventDefault();
+    const question = query.trim();
+
+    if (!question) {
+      window.alert("Please enter a question.");
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await fetch(`${RAG_API_URL}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.detail || `The search service returned ${response.status}.`,
+        );
+      }
+
+      if (typeof result.answer !== "string" || !result.answer.trim()) {
+        throw new Error("The search service returned no answer.");
+      }
+
+      window.alert(result.answer);
+    } catch (error) {
+      console.error("RAG search failed:", error);
+      const message =
+        error instanceof Error ? error.message : "An unexpected error occurred.";
+      window.alert(`Unable to get an answer: ${message}`);
+    } finally {
+      setIsSearching(false);
+    }
+  };
 
   return (
     <div
@@ -61,15 +107,23 @@ const Header = ({ isMemberView = false }) => {
             <form
               className="header-search-bar"
               role="search"
-              onSubmit={(event) => event.preventDefault()}
+              onSubmit={handleSearch}
             >
               <input
                 type="text"
                 className="search-bar-placeholder"
                 placeholder={t.navigation.search.placeholder}
                 aria-label="Search UFP"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                disabled={isSearching}
               />
-              <button type="submit" aria-label="Search" title="Search">
+              <button
+                type="submit"
+                aria-label={isSearching ? "Searching" : "Search"}
+                title={isSearching ? "Searching..." : "Search"}
+                disabled={isSearching}
+              >
                 <FiSearch aria-hidden="true" />
               </button>
             </form>
@@ -85,7 +139,7 @@ const Header = ({ isMemberView = false }) => {
           {/* <li>
             <select name="" id="">
               <option value="1">English</option>
-              <option value="2">French</option>
+              <option value="2">French</option>  
             </select>
           </li> */}
           <li>

@@ -22,7 +22,7 @@ const workImages = [
   },
   {
     src: "/member-photo.jpg",
-    alt: "Outdoor community gathering space",
+    alt: "Outdoor community gathering space", 
     objectFit: "cover",
     objectPosition: "center",
     marginTop: "0",

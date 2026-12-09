@@ -1,0 +1,275 @@
+# TechNova Solutions – Employee Handbook
+**Document ID:** TN-HR-2026-001  
+**Version:** 2.0  
+**Effective Date:** January 1, 2026  
+**Department:** Human Resources
+
+---
+
+## 1. Company Overview
+
+TechNova Solutions is a technology consulting company specializing in software development, cloud computing, artificial intelligence, and IT infrastructure services.
+
+The company was established in 2018 and currently employs 250 people across its offices in Denver, Austin, and Seattle.
+
+The company's standard working week is Monday through Friday. Employees are expected to work 40 hours per week.
+
+The company's core values are:
+- Innovation
+- Accountability
+- Collaboration
+- Customer satisfaction
+- Continuous learning
+
+## 2. Working Hours and Attendance
+
+Standard working hours are from 9:00 AM to 5:30 PM, Monday through Friday.
+
+Employees receive a 30-minute unpaid lunch break.
+
+Employees may request flexible working hours, provided they complete 40 hours per week and receive approval from their direct manager.
+
+Employees who arrive more than 15 minutes late must notify their manager.
+
+Employees must record their attendance using the company's HR management system, WorkTrack.
+
+Repeated unexplained absences may result in disciplinary action.
+
+## 3. Remote Work Policy
+
+TechNova offers remote and hybrid working arrangements.
+
+Employees with at least six months of employment are eligible to request remote work.
+
+Remote work requires approval from both the employee's direct manager and the HR department.
+
+Employees working remotely must:
+- Be available during core business hours from 10:00 AM to 3:00 PM.
+- Attend scheduled team meetings.
+- Use company-approved devices.
+- Maintain a secure internet connection.
+- Protect confidential company information.
+
+Employees working in a hybrid arrangement must attend the office at least two days per week.
+
+Fully remote employees are exempt from the two-day office attendance requirement.
+
+Remote work requests are reviewed every six months.
+
+## 4. Employee Leave Policy
+
+### 4.1 Annual Leave
+
+Full-time employees receive 20 days of paid annual leave per calendar year.
+
+Employees become eligible for annual leave after completing three months of employment.
+
+Annual leave requests must be submitted at least seven calendar days before the intended leave date.
+
+Requests lasting more than five consecutive working days require approval from the department director.
+
+Unused annual leave can be carried forward, up to a maximum of five days, into the following calendar year.
+
+Carried-forward leave must be used by March 31. Any remaining carried-forward leave expires after this date.
+
+### 4.2 Sick Leave
+
+Employees receive 10 days of paid sick leave per calendar year.
+
+For sick leave lasting more than two consecutive working days, employees must provide a medical certificate.
+
+Employees must notify their direct manager before 9:00 AM on the first day of absence.
+
+Unused sick leave cannot be carried forward to the next calendar year.
+
+### 4.3 Parental Leave
+
+Eligible employees receive the following parental leave benefits:
+
+- Primary caregivers: 16 weeks of paid parental leave.
+- Secondary caregivers: 4 weeks of paid parental leave.
+
+Employees must have completed at least 12 months of employment to qualify.
+
+Employees should notify HR at least 30 days before the expected leave start date.
+
+## 5. Expense Reimbursement Policy
+
+TechNova reimburses employees for approved business-related expenses.
+
+### 5.1 Travel Expenses
+
+Employees traveling for business may claim reimbursement for:
+
+- Economy-class flights.
+- Hotel accommodation up to $180 per night.
+- Meals up to $50 per day.
+- Local transportation, including taxis and public transportation.
+
+Business-class flights require approval from the Chief Financial Officer (CFO).
+
+### 5.2 Equipment Expenses
+
+Employees may request reimbursement for approved work equipment.
+
+The maximum reimbursement limits are:
+
+- Laptop accessories: $200 per year.
+- Computer monitors: $300 per year.
+- Ergonomic office chairs: $400 per year.
+
+All equipment purchases require prior approval from the IT department.
+
+### 5.3 Reimbursement Process
+
+Employees must submit expense claims through the Finance Portal.
+
+Claims must include:
+- Original receipts.
+- Business justification.
+- Expense date.
+- Manager approval.
+
+Expense claims must be submitted within 30 calendar days of the purchase date.
+
+The Finance department processes approved claims within 10 business days.
+
+Personal expenses, including entertainment subscriptions and personal shopping, are not reimbursable.
+
+## 6. Performance Evaluation
+
+TechNova conducts employee performance reviews twice a year.
+
+The review periods are:
+- First review: January through June.
+- Second review: July through December.
+
+Performance evaluations consider:
+
+1. Quality of work.
+2. Productivity.
+3. Communication.
+4. Team collaboration.
+5. Achievement of individual objectives.
+
+Employees receive a performance rating from 1 to 5.
+
+| Rating | Description |
+|---|---|
+| 1 | Unsatisfactory |
+| 2 | Needs improvement |
+| 3 | Meets expectations |
+| 4 | Exceeds expectations |
+| 5 | Exceptional |
+
+Employees receiving a rating of 1 or 2 must participate in a Performance Improvement Plan (PIP).
+
+A PIP normally lasts 60 days. During this period, the employee receives guidance from their manager and HR.
+
+Employees receiving a rating of 4 or 5 may be considered for promotion or performance bonuses.
+
+A performance rating does not automatically guarantee a salary increase or promotion.
+
+## 7. Learning and Development
+
+TechNova encourages continuous professional development.
+
+Each full-time employee receives an annual training budget of $1,500.
+
+The training budget may be used for:
+- Professional certifications.
+- Online courses.
+- Technical workshops.
+- Industry conferences.
+- Approved learning materials.
+
+Employees must obtain manager approval before registering for training.
+
+Certification examination fees are reimbursable if the certification is directly related to the employee's role.
+
+Employees who voluntarily leave the company within three months of completing an externally funded certification must repay 50% of the certification cost.
+
+This repayment rule does not apply to employees whose employment is terminated by TechNova.
+
+## 8. IT and Information Security Policy
+
+All employees must follow company security policies.
+
+### 8.1 Password Security
+
+Employees must:
+- Use passwords containing at least 12 characters.
+- Enable multi-factor authentication (MFA).
+- Never share passwords with colleagues.
+- Change passwords immediately if they suspect unauthorized access.
+
+### 8.2 Data Protection
+
+Confidential company information must only be stored in company-approved cloud storage systems.
+
+Employees must not upload confidential customer information to public AI tools or unauthorized third-party applications.
+
+Company laptops must have endpoint protection software installed.
+
+Employees must report suspected security incidents to the IT Security Team within one hour of discovery.
+
+### 8.3 Access Management
+
+Access to company systems is granted according to job responsibilities.
+
+Employees changing departments must have their access permissions reviewed by IT.
+
+When an employee leaves the company, their system access must be disabled on their final working day.
+
+## 9. Employee Benefits
+
+TechNova provides the following benefits to full-time employees:
+
+- Health insurance.
+- Dental insurance.
+- Vision insurance.
+- Life insurance.
+- Retirement savings plan.
+- Annual professional development budget.
+- Employee wellness program.
+
+The company contributes 4% of an employee's eligible salary to the retirement savings plan.
+
+Employees must complete 90 days of employment before becoming eligible for health insurance benefits.
+
+## 10. Employee Referral Program
+
+Employees may refer qualified candidates for open positions.
+
+Referral bonuses are:
+
+- Junior positions: $500.
+- Mid-level positions: $1,000.
+- Senior positions: $2,000.
+
+The referred candidate must successfully complete 90 days of employment before the referring employee receives the bonus.
+
+Employees involved in the recruitment decision for a referred candidate are not eligible for the referral bonus.
+
+## 11. Policy Updates and Exceptions
+
+The Human Resources department is responsible for maintaining and updating this handbook.
+
+Policy exceptions require written approval from the HR Director.
+
+The company may update policies when operational, legal, or business requirements change.
+
+Employees will be notified of significant policy changes through official company email.
+
+For questions about policies, employees should contact:
+
+**Human Resources:** hr@technova.example  
+**Finance:** finance@technova.example  
+**IT Support:** it-support@technova.example
+
+---
+
+**End of Document**
+
+Document version: 2.0  
+Last updated: January 1, 2026 
