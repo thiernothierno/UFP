@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MeetingSummaryForm from "./MeetingSummaryForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
@@ -6,21 +6,6 @@ import supabase from "../../lib/supabase";
 import { useLanguage } from "../context/LanguageContext";
 
 import "./meetingSummary.css";
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 const MeetingSummary = () => {
   const member = useMember();
@@ -39,6 +24,25 @@ const MeetingSummary = () => {
   const [isSaving, setIsSaving] = useState(false);
 
   const { t } = useLanguage();
+  const translationsRef = useRef(t);
+  const months = [
+    t.meeting_summary.month.jan,
+    t.meeting_summary.month.fev,
+    t.meeting_summary.month.mar,
+    t.meeting_summary.month.apr,
+    t.meeting_summary.month.may,
+    t.meeting_summary.month.jun,
+    t.meeting_summary.month.jul,
+    t.meeting_summary.month.aug,
+    t.meeting_summary.month.sep,
+    t.meeting_summary.month.oct,
+    t.meeting_summary.month.nov,
+    t.meeting_summary.month.dec,
+  ];
+
+  useEffect(() => {
+    translationsRef.current = t;
+  }, [t]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -70,7 +74,8 @@ const MeetingSummary = () => {
           setLoadError(
             error instanceof Error
               ? error.message
-              : "An unexpected error occurred while loading meeting summaries.",
+              : translationsRef.current.meeting_summary.status
+                  .unexpected_load_error,
           );
         }
       } finally {
@@ -136,7 +141,7 @@ const MeetingSummary = () => {
       setSaveError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred while saving the meeting summary.",
+          : t.meeting_summary.status.unexpected_save_error,
       );
     } finally {
       setIsSaving(false);
@@ -161,7 +166,9 @@ const MeetingSummary = () => {
     <div className="meetings-container">
       <h2 className="meetings-title">{t.meeting_summary.title}</h2>
       {loadError && (
-        <p role="alert">Could not load meeting summaries: {loadError}</p>
+        <p role="alert">
+          {t.meeting_summary.status.load_error_prefix} {loadError}
+        </p>
       )}
 
       <div className="meetings-year">
@@ -194,7 +201,7 @@ const MeetingSummary = () => {
       <div className="months-grid">
         {months.map((month, index) => (
           <button
-            key={month}
+            key={index}
             className={[
               "month-button",
               selectedMonth === index + 1 && "active",
@@ -229,7 +236,7 @@ const MeetingSummary = () => {
           </h3>
 
           {isLoading ? (
-            <p role="status">Loading meeting summaries...</p>
+            <p role="status">{t.meeting_summary.status.loading}</p>
           ) : loadError ? null : selectedSummary ? (
             <div className="meeting-card">
               <ul className="meeting-bullet-list">
@@ -251,7 +258,9 @@ const MeetingSummary = () => {
           )}
 
           {saveError && (
-            <p role="alert">Could not save meeting summary: {saveError}</p>
+            <p role="alert">
+              {t.meeting_summary.status.save_error_prefix} {saveError}
+            </p>
           )}
 
           {canAdd &&

@@ -3,10 +3,10 @@ import { useLanguage } from "../context/LanguageContext";
 import "./withdrawal.css";
 
 const fields = [
-  { name: "date", label: "Date", type: "date" },
-  { name: "receiver", label: "Receiver", type: "text" },
-  { name: "reason", label: "Reason", type: "text" },
-  { name: "amount", label: "Amount", type: "number" },
+  { name: "date", type: "date" },
+  { name: "receiver", type: "text" },
+  { name: "reason", type: "text" },
+  { name: "amount", type: "number" },
 ];
 
 const emptyValues = {
@@ -60,18 +60,18 @@ const WithdrawalForm = ({
     const amount = Number(values.amount);
 
     if (!values.date) {
-      nextErrors.date = "Choose a date.";
+      nextErrors.date = t.withdrawal.validation.date;
     }
     if (!values.receiver.trim()) {
-      nextErrors.receiver = "Enter a receiver.";
+      nextErrors.receiver = t.withdrawal.validation.receiver;
     }
     if (!values.reason.trim()) {
-      nextErrors.reason = "Enter a reason.";
+      nextErrors.reason = t.withdrawal.validation.reason;
     }
     if (!values.amount.trim()) {
-      nextErrors.amount = "Enter an amount.";
+      nextErrors.amount = t.withdrawal.validation.amount;
     } else if (!Number.isFinite(amount) || amount <= 0) {
-      nextErrors.amount = "Amount must be greater than $0.";
+      nextErrors.amount = t.withdrawal.validation.amount_must_be_positive;
     }
 
     return nextErrors;
@@ -119,12 +119,14 @@ const WithdrawalForm = ({
       <form noValidate onSubmit={handleSubmit}>
         {isFormVisible && (
           <div className="withdraw-table">
-            {fields.map(({ name, label, type }) => {
+            {fields.map(({ name, type }) => {
               const errorId = `withdraw-${name}-error`;
 
               return (
                 <div className="withdraw-field" key={name}>
-                  <label htmlFor={`withdraw-${name}`}>{label}</label>
+                  <label htmlFor={`withdraw-${name}`}>
+                    {t.withdrawal[name]}
+                  </label>
                   {name === "amount" ? (
                     <div className="withdraw-amount-input">
                       <span aria-hidden="true">$</span>
@@ -166,7 +168,7 @@ const WithdrawalForm = ({
 
         {saveError && (
           <p role="alert" className="withdraw-save-error">
-            Could not save withdrawal: {saveError}
+            {t.withdrawal.status.save_error_prefix} {saveError}
           </p>
         )}
 
@@ -174,7 +176,7 @@ const WithdrawalForm = ({
           {isFormVisible && (
             <button type="submit" disabled={isSaving}>
               {isSaving
-                ? "Saving..."
+                ? t.withdrawal.status.saving
                 : editingRecord
                   ? t.withdrawal.submitted_withdrawal.save_changes
                   : t.withdrawal.add_withdrawal}

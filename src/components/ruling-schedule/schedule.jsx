@@ -4,6 +4,7 @@ import supabase from "../../lib/supabase";
 import { useMember } from "../member-home-page/MemberContext";
 import "./schedule.css";
 import regular_member_NY from "../../data/all_members";
+import { useLanguage } from "../context/LanguageContext";
 
 const board_member = [
   "Ibrahima Sow",
@@ -161,6 +162,8 @@ const getErrorMessage = (error) => {
 
 const Schedule = () => {
   const member = useMember();
+  const { t } = useLanguage();
+
   const canUpdateActiveDuty = can(
     member.role,
     "update-active-duty",
@@ -351,14 +354,18 @@ const Schedule = () => {
       </p>
     );
   }
-
+  // `Group ${schedule.activeGroup + 1} is currently selected for active duty.`}
   return (
     <div className="schedule-container">
-      <h2 className="schedule-title">Active Member Groups</h2>
+      <h2 className="schedule-title">{t.all_rules.ruling_schedule.title}</h2>
       <p className="active-duty-status" role="status">
         {schedule.activeGroup === null
           ? "No group is currently selected for active duty."
-          : `Group ${schedule.activeGroup + 1} is currently selected for active duty.`}
+          : t.all_rules.ruling_schedule.group +
+            " " +
+            `${schedule.activeGroup + 1}` +
+            " " +
+            t.all_rules.ruling_schedule.description}
       </p>
       {error && (
         <p className="schedule-error" role="alert">
@@ -375,7 +382,9 @@ const Schedule = () => {
             key={index}
           >
             <div className="group-header">
-              <h3>Group {index + 1}</h3>
+              <h3>
+                {t.all_rules.ruling_schedule.group} {index + 1}
+              </h3>
               <input
                 type="checkbox"
                 checked={schedule.activeGroup === index}

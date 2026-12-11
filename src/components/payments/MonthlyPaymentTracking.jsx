@@ -1,21 +1,6 @@
 import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import "./payment.css";
-const months = [
-  "Jan",
-  "Fev",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-  "Y_fee",
-];
 
 const formatCurrency = (amount) =>
   Number(amount || 0).toLocaleString("en-US", {
@@ -33,9 +18,28 @@ const MonthlyPaymentTracking = ({
 }) => {
   // state variable to hold specific user
   const [searchTerm, setSearchTerm] = useState("");
-  const [currentMonth] = useState(() => months[new Date().getMonth()]);
 
   const { t } = useLanguage();
+
+  const months = [
+    { key: "Jan", label: t.member_payments.all_payments.months_and_total.jan },
+    { key: "Fev", label: t.member_payments.all_payments.months_and_total.fev },
+    { key: "Mar", label: t.member_payments.all_payments.months_and_total.mar },
+    { key: "Apr", label: t.member_payments.all_payments.months_and_total.apr },
+    { key: "May", label: t.member_payments.all_payments.months_and_total.may },
+    { key: "Jun", label: t.member_payments.all_payments.months_and_total.jun },
+    { key: "Jul", label: t.member_payments.all_payments.months_and_total.jul },
+    { key: "Aug", label: t.member_payments.all_payments.months_and_total.aug },
+    { key: "Sep", label: t.member_payments.all_payments.months_and_total.sep },
+    { key: "Oct", label: t.member_payments.all_payments.months_and_total.oct },
+    { key: "Nov", label: t.member_payments.all_payments.months_and_total.nov },
+    { key: "Dec", label: t.member_payments.all_payments.months_and_total.dec },
+    {
+      key: "Y_fee",
+      label: t.member_payments.all_payments.months_and_total.y_fee,
+    },
+  ];
+  const [currentMonth] = useState(() => months[new Date().getMonth()].key);
 
   // function that handle individual cell without affect others.
   const handleMonthlyFee = (id, month, value) => {
@@ -49,7 +53,7 @@ const MonthlyPaymentTracking = ({
   // function that calculate the total amount paid by each member
   const calculateTotal = (row) => {
     return months.reduce((total, month) => {
-      return total + (Number(row[month]) || 0);
+      return total + (Number(row[month.key]) || 0);
     }, 0);
   };
 
@@ -89,16 +93,16 @@ const MonthlyPaymentTracking = ({
                 <th>{t.member_payments.id}</th>
                 <th>{t.member_payments.first_name}</th>
                 <th>{t.member_payments.last_name}</th>
-                {months.map((month) => (
+                {months.map(({ key, label }) => (
                   <th
                     className={
-                      month === currentMonth
+                      key === currentMonth
                         ? "current-month-column"
                         : undefined
                     }
-                    key={month}
+                    key={key}
                   >
-                    {month}
+                    {label}
                   </th>
                 ))}
                 <th>{t.member_payments.all_payments.months_and_total.total}</th>
@@ -111,16 +115,16 @@ const MonthlyPaymentTracking = ({
                   <td>{row.First_Name}</td>
                   <td>{row.Last_Name}</td>
 
-                  {months.map((month) => (
+                  {months.map(({ key, label }) => (
                     <td
                       className={readOnly ? "payment-cell" : undefined}
-                      key={month}
+                      key={key}
                     >
                       {readOnly ? (
-                        row[month] === "" || row[month] == null ? (
+                        row[key] === "" || row[key] == null ? (
                           "-"
                         ) : (
-                          formatCurrency(row[month])
+                          formatCurrency(row[key])
                         )
                       ) : (
                         <input
@@ -128,11 +132,11 @@ const MonthlyPaymentTracking = ({
                           min="0"
                           step="0.01"
                           placeholder="0.00"
-                          value={row[month]}
+                          value={row[key]}
                           className="custom-input"
                           disabled={savingCell !== null}
                           onChange={(e) =>
-                            handleMonthlyFee(row.id, month, e.target.value)
+                            handleMonthlyFee(row.id, key, e.target.value)
                           }
                           onFocus={(event) => {
                             event.currentTarget.dataset.originalValue =
@@ -145,12 +149,12 @@ const MonthlyPaymentTracking = ({
                             ) {
                               onSavePayment?.({
                                 memberId: row.member_id,
-                                month,
+                                month: key,
                                 value: event.currentTarget.value,
                               });
                             }
                           }}
-                          aria-label={`${month} payment for ${row.First_Name} ${row.Last_Name}`}
+                          aria-label={`${label} payment for ${row.First_Name} ${row.Last_Name}`}
                         />
                       )}
                     </td>
@@ -165,11 +169,11 @@ const MonthlyPaymentTracking = ({
                   {t.member_payments.all_payments.months_and_total.grand_total}
                 </td>
 
-                {months.map((month) => (
-                  <td key={month}>
+                {months.map(({ key }) => (
+                  <td key={key}>
                     {formatCurrency(
                       monthlyValues.reduce(
-                        (sum, row) => sum + (Number(row[month]) || 0),
+                        (sum, row) => sum + (Number(row[key]) || 0),
                         0,
                       ),
                     )}

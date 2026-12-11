@@ -1,22 +1,7 @@
 import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import "./infractions.css";
-const months = [
-  "Jan",
-  "Fev",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
 
-const categories = ["MSG", "Late", "Absence"];
 const formatCurrency = (amount) =>
   Number(amount || 0).toLocaleString("en-US", {
     style: "currency",
@@ -33,14 +18,42 @@ const Infractions = ({
 }) => {
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
-  const [currentMonth] = useState(() => months[new Date().getMonth()]);
   const { t } = useLanguage();
+  const months = [
+    { key: "Jan", label: t.member_payments.all_payments.months_and_total.jan },
+    { key: "Fev", label: t.member_payments.all_payments.months_and_total.fev },
+    { key: "Mar", label: t.member_payments.all_payments.months_and_total.mar },
+    { key: "Apr", label: t.member_payments.all_payments.months_and_total.apr },
+    { key: "May", label: t.member_payments.all_payments.months_and_total.may },
+    { key: "Jun", label: t.member_payments.all_payments.months_and_total.jun },
+    { key: "Jul", label: t.member_payments.all_payments.months_and_total.jul },
+    { key: "Aug", label: t.member_payments.all_payments.months_and_total.aug },
+    { key: "Sep", label: t.member_payments.all_payments.months_and_total.sep },
+    { key: "Oct", label: t.member_payments.all_payments.months_and_total.oct },
+    { key: "Nov", label: t.member_payments.all_payments.months_and_total.nov },
+    { key: "Dec", label: t.member_payments.all_payments.months_and_total.dec },
+  ];
+  const categories = [
+    {
+      key: "MSG",
+      label: t.member_payments.all_infractions.infraction_detail.messenger,
+    },
+    {
+      key: "Late",
+      label: t.member_payments.all_infractions.infraction_detail.late,
+    },
+    {
+      key: "Absence",
+      label: t.member_payments.all_infractions.infraction_detail.absence,
+    },
+  ];
+  const [currentMonth] = useState(() => months[new Date().getMonth()].key);
 
   // Update an individual infraction
-  const handleChange = (id, month, category, value) => {
+  const handleChange = (id, monthKey, categoryKey, value) => {
     if (readOnly) return;
 
-    const field = `${month}_${category}`;
+    const field = `${monthKey}_${categoryKey}`;
 
     setRows((prevRows) =>
       prevRows.map((row) => (row.id === id ? { ...row, [field]: value } : row)),
@@ -53,16 +66,19 @@ const Infractions = ({
       return (
         total +
         categories.reduce((monthTotal, category) => {
-          return monthTotal + (Number(row[`${month}_${category}`]) || 0);
+          return (
+            monthTotal +
+            (Number(row[`${month.key}_${category.key}`]) || 0)
+          );
         }, 0)
       );
     }, 0);
   };
 
   // Calculate monthly totals across all members
-  const calculateMonthlyTotal = (month, category) => {
+  const calculateMonthlyTotal = (monthKey, categoryKey) => {
     return rows.reduce((total, row) => {
-      return total + (Number(row[`${month}_${category}`]) || 0);
+      return total + (Number(row[`${monthKey}_${categoryKey}`]) || 0);
     }, 0);
   };
 
@@ -116,17 +132,17 @@ const Infractions = ({
                   <th rowSpan="2">{t.member_payments.first_name}</th>
                   <th rowSpan="2">{t.member_payments.last_name}</th>
 
-                  {months.map((month) => (
+                  {months.map(({ key, label }) => (
                     <th
                       className={
-                        month === currentMonth
+                        key === currentMonth
                           ? "current-month-column"
                           : undefined
                       }
-                      key={month}
+                      key={key}
                       colSpan="3"
                     >
-                      {month}
+                      {label}
                     </th>
                   ))}
 
@@ -138,7 +154,9 @@ const Infractions = ({
                 <tr>
                   {months.map((month) =>
                     categories.map((category) => (
-                      <th key={`${month}_${category}`}>{category}</th>
+                      <th key={`${month.key}_${category.key}`}>
+                        {category.label}
+                      </th>
                     )),
                   )}
                 </tr>
@@ -154,7 +172,7 @@ const Infractions = ({
 
                     {months.map((month) =>
                       categories.map((category) => {
-                        const field = `${month}_${category}`;
+                        const field = `${month.key}_${category.key}`;
 
                         return (
                           <td
@@ -180,8 +198,8 @@ const Infractions = ({
                                 onChange={(e) =>
                                   handleChange(
                                     row.id,
-                                    month,
-                                    category,
+                                    month.key,
+                                    category.key,
                                     e.target.value,
                                   )
                                 }
@@ -201,7 +219,7 @@ const Infractions = ({
                                     });
                                   }
                                 }}
-                                aria-label={`${month} ${category} dollar amount for ${row.First_Name} ${row.Last_Name}`}
+                                aria-label={`${month.label} ${category.label} dollar amount for ${row.First_Name} ${row.Last_Name}`}
                               />
                             )}
                           </td>
@@ -235,8 +253,10 @@ const Infractions = ({
 
                   {months.map((month) =>
                     categories.map((category) => (
-                      <th key={`${month}_${category}`}>
-                        {formatCurrency(calculateMonthlyTotal(month, category))}
+                      <th key={`${month.key}_${category.key}`}>
+                        {formatCurrency(
+                          calculateMonthlyTotal(month.key, category.key),
+                        )}
                       </th>
                     )),
                   )}

@@ -120,12 +120,18 @@ menu : {
     meeting_and_assistance: "Réunions et assistance",
     meeting_summary: "Compte rendu des réunions",
     withdrawal: "Retraits",
+   membership: "Adhésion",
     account: "Compte"
 
 },
 hide_menu : "Masquer le menu des membres",
 show_menu: "Afficher le menu des membres",
-member_home: "Espace membre"
+member_home: "Espace membre",
+sidebar: {
+   navigation_label: "Navigation des membres",
+   profile_label: "Profil du membre",
+   membership_agreement: "Entente d’adhésion"
+}
 
 },
 
@@ -161,7 +167,7 @@ member_payments : {
             oct: "Oct",
             nov: "Nov",
             dec: "Déc",
-            y_fee: "Cotisation annuelle",
+            y_fee: "Cotisation Annuelle",
             total: "Total",
             grand_total: "Total général",
             no_member_found: "Aucun membre trouvé"
@@ -175,83 +181,15 @@ member_payments : {
     all_infractions: {
         infraction: "Infraction",
         title: "Suivi des infractions mensuelles",
-        months_and_total : {
-            jan : {
-                month: "Jan",
+          infraction_detail : {
                 messenger : "MSG",
                 late: "Retard",
-                absence: "Absence"
-            },
-            fev : {
-                month: "Fév",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            mar : {
-                month: "Mar",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            apr : {
-                month: "Avr",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            may : {
-                month: "Mai",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            jun: {
-                month: "Juin",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            jul: {
-                month: "Juil",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            aug: {
-                month: "Août",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            sep: {
-                month: "Sep",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            oct: {
-                month: "Oct",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            nov: {
-                month: "Nov",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
-            },
-            dec: {
-                month: "Déc",
-                messenger : "MSG",
-                late: "Retard",
-                absence: "Absence"
+                absence: "Absence" 
             },
             total: "Total",
             grand_total: "Total général"
-        }
-    },
+        },
+    
 
       all_summary : {
         summary: "Résumé",
@@ -272,7 +210,7 @@ member_payments : {
 
 all_rules : {
     topic_1 : "Règles et règlements",
-    topic_2 : "Calendrier des sanctions",
+    topic_2 : "Calendrier des membres",
 
     rules_and_regulation : {
         title: "Règles et règlements",
@@ -300,11 +238,22 @@ all_rules : {
 
     },
     ruling_schedule: {
-        title: "Groupes de membres actifs"
+        title: "Groupes des Membres",
+        group: "Groupe",
+        description: "est actuellement sélectionné pour le service actif"
+
     },
 },
 
 // Réunions
+
+info : {
+    meeting: "Réunions",
+    agenda: "Agenda",
+    assistance: "Assistance",
+    meeting_summary: "Compte Rendu"
+
+},
 
 meetings : { 
     title : "Détails des réunions du conseil d'administration",
@@ -342,6 +291,17 @@ meetings : {
             delete: "Supprimer",
             update: "Modifier la réunion"
         }
+    },
+    status: {
+        loading: "Chargement des réunions...",
+        deleting: "Suppression en cours...",
+        load_error_prefix: "Impossible de charger les réunions :",
+        save_error_prefix: "Impossible d'enregistrer la réunion :",
+        delete_error_prefix: "Impossible de supprimer la réunion :",
+        unexpected_load_error: "Une erreur inattendue s’est produite lors du chargement des réunions.",
+        unexpected_save_error: "Une erreur inattendue s’est produite lors de l’enregistrement de la réunion.",
+        unexpected_delete_error: "Une erreur inattendue s’est produite lors de la suppression de la réunion.",
+        confirm_delete: "Voulez-vous vraiment supprimer cette réunion ?"
     }
 
 
@@ -454,6 +414,13 @@ meeting_summary: {
         cancel: "Annuler"
 
 
+    },
+    status: {
+        loading: "Chargement des comptes rendus...",
+        load_error_prefix: "Impossible de charger les comptes rendus :",
+        save_error_prefix: "Impossible d'enregistrer le compte rendu :",
+        unexpected_load_error: "Une erreur inattendue s’est produite lors du chargement des comptes rendus.",
+        unexpected_save_error: "Une erreur inattendue s’est produite lors de l’enregistrement du compte rendu."
     }
 },
 
@@ -475,13 +442,44 @@ withdrawal : {
         placeholder: "Toutes les années",
         total_withdrawal: "Retraits",
         total_amount: "MONTANT TOTAL",
-        no_withdrawal_submitted: "Pas de retraits soumis",
-        use_above_form_to_add_withdrawal : "Utiliser la form ci-dessus pour initializer un retrait.",
-        displaying_withdrawal : "Les retraits apparaîtront ici lorsque le bureau les publiera.",
+        no_withdrawal_submitted: "Aucun retrait soumis",
+        use_above_form_to_add_withdrawal : "Utilisez le formulaire ci-dessus pour ajouter le premier retrait.",
+        displaying_withdrawal : "Les retraits s’afficheront ici lorsque le bureau en publiera.",
+        no_withdrawals_found: "Aucun retrait trouvé",
+        no_withdrawals_found_description: "Choisissez une autre année ou ajoutez un retrait.",
+        actions: "Actions",
+        edit_withdrawal: "Modifier le retrait",
+        delete_withdrawal: "Supprimer le retrait",
+        delete_confirmation: "Supprimer le retrait de {receiver} ?",
         edit: "Modifier",
         delete: "Supprimer",
         save_changes: "Enregistrer les modifications",
         cancel: "Annuler"
+    },
+    validation: {
+        date: "Choisissez une date.",
+        receiver: "Saisissez un bénéficiaire.",
+        reason: "Saisissez un motif.",
+        amount: "Saisissez un montant.",
+        amount_must_be_positive: "Le montant doit être supérieur à 0 $."
+    },
+    status: {
+        loading: "Chargement des retraits...",
+        saving: "Enregistrement en cours...",
+        deleting: "Suppression en cours...",
+        load_error_prefix: "Impossible de charger les retraits :",
+        save_error_prefix: "Impossible d'enregistrer le retrait :",
+        delete_error_prefix: "Impossible de supprimer le retrait :",
+        unexpected_load_error: "Une erreur inattendue s’est produite lors du chargement des retraits.",
+        unexpected_save_error: "Une erreur inattendue s’est produite lors de l’enregistrement du retrait.",
+        unexpected_update_error: "Une erreur inattendue s’est produite lors de la modification du retrait.",
+        unexpected_delete_error: "Une erreur inattendue s’est produite lors de la suppression du retrait."
+    },
+    accessibility: {
+        totals: "Totaux des retraits",
+        records: "Retraits",
+        edit_for: "Modifier le retrait de {receiver}",
+        delete_for: "Supprimer le retrait de {receiver}"
     }
 },
 
@@ -489,8 +487,13 @@ withdrawal : {
 
 account : {
     name: "Nom",
+    email: "E-mail",
     member_number: "Numéro de membre",
-    sign_out: "Se déconnecter"
+    not_provided: "Non renseigné",
+    sign_out: "Se déconnecter",
+    signing_out: "Déconnexion en cours...",
+    sign_out_error_prefix: "Impossible de se déconnecter :",
+    sign_out_error_unexpected: "Une erreur inattendue s’est produite lors de la déconnexion."
 }
 
     

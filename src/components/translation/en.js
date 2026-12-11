@@ -127,12 +127,18 @@ menu : {
     meeting_and_assistance: "Meetings & Assistance", 
     meeting_summary: "Meeting Summary",
     withdrawal: "Withdrawal",
+   membership: "Membership",
     account: "Account"
 
 },
 hide_menu : "Hide member menu",
 show_menu: "Show member menu",
-member_home: "Member Home"
+member_home: "Member Home",
+sidebar: {
+   navigation_label: "Member navigation",
+   profile_label: "Member profile",
+   membership_agreement: "Agreement"
+}
 
 },
 
@@ -168,7 +174,7 @@ member_payments : {
             oct: "Oct",
             nov: "Nov",
             dec: "Dec",
-            y_fee: "Y_fee",
+            y_fee: "Yearly Fee",
             total: "Total",
             grand_total: "Grand Total",
             no_member_found: "No members found",    
@@ -182,83 +188,16 @@ member_payments : {
     all_infractions: {
         infraction: "Infraction",
         title: "Monthly Infraction Tracking",
-        months_and_total : {
-            jan : {
-                month: "Jan",
+        infraction_detail : {
                 messenger : "MSG",
                 late: "Late",
-                absence: "Absence"
+                absence: "Absence" 
             },
-            fev : {
-                month: "Fev",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            mar : {
-                month: "Mar",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            apr : {
-                month: "Apr",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            may : {
-                month: "May",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            jun: {
-                month: "Jun",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            jul: {
-                month: "Jul",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            aug: {
-                month: "Aug",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            sep: {
-                month: "Sep",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            oct: {
-                month: "Oct",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            nov: {
-                month: "Nov",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
-            dec: {
-                month: "Dec",
-                messenger : "MSG",
-                late: "Late",
-                absence: "Absence"
-            },
+            
             total: "Total",
             grand_total: "Grand Total"
-        }
-    },
+        },
+    
 
       all_summary : {
         summary: "Summary",
@@ -307,12 +246,20 @@ all_rules : {
 
     },
     ruling_schedule: {
-        title: "Active Member Groups"
+        title: "Member Groups",
+        group: "Group",
+        description: "is currently selected for active duty."
     },
 },
 
 // Meetings
+info : {
+    meeting: "Meetings",
+    agenda: "Agenda",
+    assistance: "Assistance",
+    meeting_summary: "Summary"
 
+},
 meetings : { 
     title : "Board Meeting Details",
     select_year: "Select Year ",
@@ -350,6 +297,17 @@ meetings : {
             update: "Update Meeting",
             
         }
+    },
+    status: {
+        loading: "Loading meetings...",
+        deleting: "Deleting...",
+        load_error_prefix: "Could not load meetings:",
+        save_error_prefix: "Could not save meeting:",
+        delete_error_prefix: "Could not delete meeting:",
+        unexpected_load_error: "An unexpected error occurred while loading meetings.",
+        unexpected_save_error: "An unexpected error occurred while saving the meeting.",
+        unexpected_delete_error: "An unexpected error occurred while deleting the meeting.",
+        confirm_delete: "Are you sure you want to delete this meeting?"
     }
 
 
@@ -461,6 +419,13 @@ meeting_summary: {
         cancel: "Cancel"
 
 
+    },
+    status: {
+        loading: "Loading meeting summaries...",
+        load_error_prefix: "Could not load meeting summaries:",
+        save_error_prefix: "Could not save meeting summary:",
+        unexpected_load_error: "An unexpected error occurred while loading meeting summaries.",
+        unexpected_save_error: "An unexpected error occurred while saving the meeting summary."
     }
 },
 
@@ -485,19 +450,55 @@ withdrawal : {
         no_withdrawal_submitted: "No withdrawals submitted",
         use_above_form_to_add_withdrawal : "Use the form above to add the first withdrawal.",
         displaying_withdrawal : "Withdrawals will appear here when the board posts them",
+        no_withdrawals_found: "No withdrawals found",
+        no_withdrawals_found_description: "Choose another year or add a new withdrawal.",
+        actions: "Actions",
+        edit_withdrawal: "Edit withdrawal",
+        delete_withdrawal: "Delete withdrawal",
+        delete_confirmation: "Delete the withdrawal for {receiver}?",
         edit: "Edit",
         delete: "Delete",
         save_changes: "Save changes",
         cancel: "Cancel"
-    }
+        },
+        validation: {
+            date: "Choose a date.",
+            receiver: "Enter a receiver.",
+            reason: "Enter a reason.",
+            amount: "Enter an amount.",
+            amount_must_be_positive: "Amount must be greater than $0."
+        },
+        status: {
+            loading: "Loading withdrawals...",
+            saving: "Saving...",
+            deleting: "Deleting...",
+            load_error_prefix: "Could not load withdrawals:",
+            save_error_prefix: "Could not save withdrawal:",
+            delete_error_prefix: "Could not delete withdrawal:",
+            unexpected_load_error: "An unexpected error occurred while loading withdrawals.",
+            unexpected_save_error: "An unexpected error occurred while saving the withdrawal.",
+            unexpected_update_error: "An unexpected error occurred while updating the withdrawal.",
+            unexpected_delete_error: "An unexpected error occurred while deleting the withdrawal."
+        },
+        accessibility: {
+            totals: "Withdrawal totals",
+            records: "Withdrawals",
+            edit_for: "Edit withdrawal for {receiver}",
+            delete_for: "Delete withdrawal for {receiver}"
+        }
 },
 
 // Account
 
 account : {
     name: "Name",
+    email: "Email",
     member_number: "Member number",
-    sign_out: "Sign out"
+    not_provided: "Not provided",
+    sign_out: "Sign out",
+    signing_out: "Signing out...",
+    sign_out_error_prefix: "Unable to sign out:",
+    sign_out_error_unexpected: "An unexpected error occurred while signing out."
 }
 
     

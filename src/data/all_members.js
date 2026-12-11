@@ -5,14 +5,13 @@ const regular_member_NY = [
  "Amadou Diallo",
  "Souaibou Barry",
  "Thierno (Gambia)",
-"Samba (Merry)",
+ "Samba (Merry)",
  "Hafziou Diallo",
  "Mamadou Saliou (Bush)",
  "Lamarana (New Jersey)",
  "Djogo Barry",
  "Aliou (Dinah)",
  "Alpha Oumar (Senegalais)",
- "Hady Barry",
  "Mamadou (Etat)",
  "Pathe (Mayata)",
  "Djibril Bah",
@@ -23,7 +22,6 @@ const regular_member_NY = [
  "Ismaila",
  "Morou Diallo",
  "Mamadou Aliou (L'homme)",
- "Thierno Oumar (Ohio)",
  "Alhassane Bah (Sosse)",
  "Abdouramane Sow"
 ];

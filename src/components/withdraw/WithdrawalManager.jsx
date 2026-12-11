@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Withdrawal from "./Withdrawal";
 import WithdrawalForm from "./WithdrawalForm";
 import supabase from "../../lib/supabase";
@@ -21,6 +21,11 @@ const WithdrawalManager = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { t } = useLanguage();
+  const translationsRef = useRef(t);
+
+  useEffect(() => {
+    translationsRef.current = t;
+  }, [t]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -53,7 +58,8 @@ const WithdrawalManager = () => {
           setLoadError(
             error instanceof Error
               ? error.message
-              : "An unexpected error occurred while loading withdrawals.",
+              : translationsRef.current.withdrawal.status
+                  .unexpected_load_error,
           );
         }
       } finally {
@@ -106,7 +112,7 @@ const WithdrawalManager = () => {
       setSaveError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred while saving the withdrawal.",
+          : t.withdrawal.status.unexpected_save_error,
       );
     } finally {
       setIsSaving(false);
@@ -155,7 +161,7 @@ const WithdrawalManager = () => {
       setSaveError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred while updating the withdrawal.",
+          : t.withdrawal.status.unexpected_update_error,
       );
     } finally {
       setIsSaving(false);
@@ -189,7 +195,7 @@ const WithdrawalManager = () => {
       setDeleteError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred while deleting the withdrawal.",
+          : t.withdrawal.status.unexpected_delete_error,
       );
     } finally {
       setIsDeleting(false);
@@ -209,10 +215,18 @@ const WithdrawalManager = () => {
           saveError={saveError}
         />
       )}
-      {isLoading && <p role="status">Loading withdrawals...</p>}
-      {loadError && <p role="alert">Could not load withdrawals: {loadError}</p>}
+      {isLoading && (
+        <p role="status">{t.withdrawal.status.loading}</p>
+      )}
+      {loadError && (
+        <p role="alert">
+          {t.withdrawal.status.load_error_prefix} {loadError}
+        </p>
+      )}
       {deleteError && (
-        <p role="alert">Could not delete withdrawal: {deleteError}</p>
+        <p role="alert">
+          {t.withdrawal.status.delete_error_prefix} {deleteError}
+        </p>
       )}
       <Withdrawal
         records={records}

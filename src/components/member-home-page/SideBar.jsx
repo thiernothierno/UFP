@@ -4,60 +4,83 @@ import supabase from "../../lib/supabase";
 import { useLanguage } from "../context/LanguageContext";
 import "./sideBar.css";
 
-const navigationItems = [
-  {
-    label: "Payments",
-    links: [
-      { label: "Monthly Payment", to: "/user-login/records?view=payments" },
-      { label: "Infraction", to: "/user-login/records?view=infractions" },
-      { label: "Summary", to: "/user-login/records?view=summary" },
-    ],
-  },
-  {
-    label: "Rules",
-    links: [
-      { label: "Rules and Regulation", to: "/user-login/rules" },
-      { label: "Ruling Schedule", to: "/user-login/ruling-schedule" },
-    ],
-  },
-  {
-    label: "Meetings & Assistance",
-    links: [
-      { label: "Meetings", to: "/user-login/meetings" },
-      { label: "Agenda", to: "/user-login/agenda" },
-      { label: "Assistance", to: "/user-login/assistance" },
-    ],
-  },
-  {
-    label: "Meeting Summary",
-    links: [{ label: "Meeting-Summary", to: "/user-login/meeting-summary" }],
-  },
-  {
-    label: "Withdrawal",
-    links: [{ label: "Withdrawal", to: "/user-login/withdrawal" }],
-  },
-  {
-    label: "Membership",
-    links: [
-      {
-        label: "Agreement",
-        to: "https://docs.google.com/document/d/1qR_DgCPdFVM3dMdtPQyuhf0rreUtRG3zRjtmSj-ww3I/edit?usp=sharing",
-      },
-    ],
-  },
-  {
-    label: "Account",
-    links: [],
-  },
-];
-
 const SideBar = ({ member }) => {
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const [expandedItems, setExpandedItems] = useState(() => new Set());
   const [signOutError, setSignOutError] = useState("");
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const { t } = useLanguage();
+
+  const navigationItems = [
+    {
+      id: "payments",
+      label: t.active_member.menu.payment,
+      links: [
+        {
+          label: t.member_payments.all_payments.monthly_payment,
+          to: "/user-login/records?view=payments",
+        },
+        {
+          label: t.member_payments.all_infractions.infraction,
+          to: "/user-login/records?view=infractions",
+        },
+        {
+          label: t.member_payments.all_summary.summary,
+          to: "/user-login/records?view=summary",
+        },
+      ],
+    },
+    {
+      id: "rules",
+      label: t.active_member.menu.rules,
+      links: [
+        { label: t.all_rules.topic_1, to: "/user-login/rules" },
+        { label: t.all_rules.topic_2, to: "/user-login/ruling-schedule" },
+      ],
+    },
+    {
+      id: "meetings",
+      label: t.active_member.menu.meeting_and_assistance,
+      links: [
+        { label: t.info.meeting, to: "/user-login/meetings" },
+        { label: t.info.agenda, to: "/user-login/agenda" },
+        { label: t.info.assistance, to: "/user-login/assistance" },
+      ],
+    },
+    {
+      id: "meeting-summary",
+      label: t.active_member.menu.meeting_summary,
+      links: [
+        { label: t.info.meeting_summary, to: "/user-login/meeting-summary" },
+      ],
+    },
+    {
+      id: "withdrawal",
+      label: t.active_member.menu.withdrawal,
+      links: [
+        {
+          label: t.active_member.menu.withdrawal,
+          to: "/user-login/withdrawal",
+        },
+      ],
+    },
+    {
+      id: "membership",
+      label: t.active_member.menu.membership,
+      links: [
+        {
+          label: t.active_member.sidebar.membership_agreement,
+          to: "https://docs.google.com/document/d/1qR_DgCPdFVM3dMdtPQyuhf0rreUtRG3zRjtmSj-ww3I/edit?usp=sharing",
+        },
+      ],
+    },
+    {
+      id: "account",
+      label: t.active_member.menu.account,
+      links: [],
+    },
+  ];
 
   async function handleSignOut() {
     setIsSigningOut(true);
@@ -67,7 +90,9 @@ const SideBar = ({ member }) => {
       const { error } = await supabase.auth.signOut();
 
       if (error) {
-        setSignOutError(`Unable to sign out: ${error.message}`);
+        setSignOutError(
+          `${t.account.sign_out_error_prefix} ${error.message}`,
+        );
         return;
       }
 
@@ -75,21 +100,21 @@ const SideBar = ({ member }) => {
     } catch (error) {
       setSignOutError(
         error instanceof Error
-          ? `Unable to sign out: ${error.message}`
-          : "An unexpected error occurred while signing out.",
+          ? `${t.account.sign_out_error_prefix} ${error.message}`
+          : t.account.sign_out_error_unexpected,
       );
     } finally {
       setIsSigningOut(false);
     }
   }
 
-  function toggleItem(label) {
+  function toggleItem(id) {
     setExpandedItems((currentItems) => {
       const nextItems = new Set(currentItems);
-      if (nextItems.has(label)) {
-        nextItems.delete(label);
+      if (nextItems.has(id)) {
+        nextItems.delete(id);
       } else {
-        nextItems.add(label);
+        nextItems.add(id);
       }
       return nextItems;
     });
@@ -99,11 +124,11 @@ const SideBar = ({ member }) => {
     <nav
       className="member-sidebar"
       id="member-sidebar"
-      aria-label="Member navigation"
+      aria-label={t.active_member.sidebar.navigation_label}
     >
       <h2 className="sidebar-heading">{t.active_member.member_home}</h2>
       <ul className="member-navigation">
-        {navigationItems.map(({ label, links }, index) => {
+        {navigationItems.map(({ id, label, links }, index) => {
           const hasActiveLink = links.some(({ to }) => {
             if (!to) return false;
             const [path, query = ""] = to.split("?");
@@ -112,17 +137,17 @@ const SideBar = ({ member }) => {
               location.search === (query ? `?${query}` : "")
             );
           });
-          const isExpanded = expandedItems.has(label) || hasActiveLink;
+          const isExpanded = expandedItems.has(id) || hasActiveLink;
           const submenuId = `submenu-${index}`;
 
           return (
-            <li className="navigation-item" key={label}>
+            <li className="navigation-item" key={id}>
               <button
                 className={`navigation-toggle${hasActiveLink ? " has-active-link" : ""}`}
                 type="button"
                 aria-expanded={isExpanded}
                 aria-controls={submenuId}
-                onClick={() => toggleItem(label)}
+                onClick={() => toggleItem(id)}
               >
                 {label}
               </button>
@@ -131,25 +156,30 @@ const SideBar = ({ member }) => {
                 id={submenuId}
                 hidden={!isExpanded}
               >
-                {label === "Account" ? (
+                {id === "account" ? (
                   <>
                     {/* These details come from the authenticated user's active member profile. */}
-                    <li className="member-profile" aria-label="Member profile">
+                    <li
+                      className="member-profile"
+                      aria-label={t.active_member.sidebar.profile_label}
+                    >
                       <p>
                         <strong>{t.account.name}</strong>
                         <span>
                           {[member.firstName, member.lastName]
                             .filter(Boolean)
-                            .join(" ") || "Not provided"}
+                            .join(" ") || t.account.not_provided}
                         </span>
                       </p>
                       <p>
-                        <strong>Email</strong>
-                        <span>{member.email || "Not provided"}</span>
+                        <strong>{t.account.email}</strong>
+                        <span>{member.email || t.account.not_provided}</span>
                       </p>
                       <p>
                         <strong>{t.account.member_number}</strong>
-                        <span>{member.memberNumber || "Not provided"}</span>
+                        <span>
+                          {member.memberNumber || t.account.not_provided}
+                        </span>
                       </p>
                     </li>
                     <li>
@@ -160,7 +190,9 @@ const SideBar = ({ member }) => {
                         onClick={handleSignOut}
                         disabled={isSigningOut}
                       >
-                        {isSigningOut ? "Signing out..." : t.account.sign_out}
+                        {isSigningOut
+                          ? t.account.signing_out
+                          : t.account.sign_out}
                       </button>
                     </li>
                   </>
@@ -173,7 +205,7 @@ const SideBar = ({ member }) => {
                       location.search === (query ? `?${query}` : "");
 
                     return (
-                      <li key={linkLabel}>
+                      <li key={to || linkLabel}>
                         {to ? (
                           <Link
                             to={to}
@@ -182,14 +214,14 @@ const SideBar = ({ member }) => {
                           >
                             {linkLabel}
                           </Link>
-                        ) : linkLabel === "Sign out" ? (
+                        ) : linkLabel === t.account.sign_out ? (
                           <button
                             className="sidebar-sign-out"
                             type="button"
                             onClick={handleSignOut}
                             disabled={isSigningOut}
                           >
-                            {isSigningOut ? "Signing out..." : linkLabel}
+                            {isSigningOut ? t.account.signing_out : linkLabel}
                           </button>
                         ) : (
                           <span

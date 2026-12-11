@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MeetingForm from "./MeetingForm";
 import { can } from "../../data/userPermission";
 import { useMember } from "../member-home-page/MemberContext";
@@ -6,21 +6,6 @@ import supabase from "../../lib/supabase";
 import { useLanguage } from "../context/LanguageContext";
 
 import "./meetings.css";
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 const BoardMeetings = () => {
   const member = useMember();
@@ -42,6 +27,25 @@ const BoardMeetings = () => {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const { t } = useLanguage();
+  const translationsRef = useRef(t);
+  const months = [
+    t.meetings.month.jan,
+    t.meetings.month.fev,
+    t.meetings.month.mar,
+    t.meetings.month.apr,
+    t.meetings.month.may,
+    t.meetings.month.jun,
+    t.meetings.month.jul,
+    t.meetings.month.aug,
+    t.meetings.month.sep,
+    t.meetings.month.oct,
+    t.meetings.month.nov,
+    t.meetings.month.dec,
+  ];
+
+  useEffect(() => {
+    translationsRef.current = t;
+  }, [t]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -78,7 +82,7 @@ const BoardMeetings = () => {
           setLoadError(
             error instanceof Error
               ? error.message
-              : "An unexpected error occurred while loading meetings.",
+              : translationsRef.current.meetings.status.unexpected_load_error,
           );
         }
       } finally {
@@ -146,7 +150,7 @@ const BoardMeetings = () => {
       setFormError(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred while saving the meeting.",
+          : t.meetings.status.unexpected_save_error,
       );
     } finally {
       setIsSaving(false);
@@ -163,7 +167,7 @@ const BoardMeetings = () => {
   const handleDelete = async () => {
     if (!canDelete || !selectedMeeting) return;
 
-    if (window.confirm("Are you sure you want to delete this meeting?")) {
+    if (window.confirm(t.meetings.status.confirm_delete)) {
       setDeleteError("");
       setIsDeleting(true);
 
@@ -189,7 +193,7 @@ const BoardMeetings = () => {
         setDeleteError(
           error instanceof Error
             ? error.message
-            : "An unexpected error occurred while deleting the meeting.",
+            : t.meetings.status.unexpected_delete_error,
         );
       } finally {
         setIsDeleting(false);
@@ -200,7 +204,11 @@ const BoardMeetings = () => {
   return (
     <div className="meetings-container">
       <h2 className="meetings-title">{t.meetings.title}</h2>
-      {loadError && <p role="alert">Could not load meetings: {loadError}</p>}
+      {loadError && (
+        <p role="alert">
+          {t.meetings.status.load_error_prefix} {loadError}
+        </p>
+      )}
 
       <div className="meetings-year">
         <label>{t.meetings.select_year}</label>
@@ -230,7 +238,7 @@ const BoardMeetings = () => {
       <div className="months-grid">
         {months.map((month, index) => (
           <button
-            key={month}
+            key={index}
             className={[
               "month-button",
               selectedMonth === index + 1 && "active",
@@ -258,27 +266,36 @@ const BoardMeetings = () => {
       {selectedMonth !== null && (
         <div className="meeting-details">
           <h3>
-            {months[selectedMonth - 1]} {selectedYear}{" "}
-            {t.meetings.create_meeting.title}
+            {t.meetings.create_meeting.title}: {months[selectedMonth - 1]}{" "}
+            {selectedYear}
           </h3>
 
           {isLoading ? (
-            <p role="status">Loading meetings...</p>
+            <p role="status">{t.meetings.status.loading}</p>
           ) : loadError ? null : selectedMeeting ? (
             <div className="meeting-card">
               <p>
-                <strong>Date:</strong> {selectedMeeting.meetingDate}
+                <strong>
+                  {t.meetings.create_meeting.meeting_detail.date}:
+                </strong>{" "}
+                {selectedMeeting.meetingDate}
               </p>
 
               <p>
-                <strong>Time:</strong> {selectedMeeting.startTime}
+                <strong>
+                  {t.meetings.create_meeting.meeting_detail.time}:
+                </strong>{" "}
+                {selectedMeeting.startTime}
               </p>
 
               <p>
-                <strong>Location:</strong> {selectedMeeting.location}
+                <strong>
+                  {t.meetings.create_meeting.meeting_detail.location}:
+                </strong>{" "}
+                {selectedMeeting.location}
               </p>
 
-              <h4>Meeting Details:</h4>
+              <h4>{t.meetings.create_meeting.meeting_detail.topics}:</h4>
 
               <ul className="meeting-bullet-list">
                 {selectedMeeting.details.map((detail, index) => (
@@ -296,7 +313,7 @@ const BoardMeetings = () => {
                   {canDelete && (
                     <button onClick={handleDelete} disabled={isDeleting}>
                       {isDeleting
-                        ? "Deleting..."
+                        ? t.meetings.status.deleting
                         : t.meetings.create_meeting.meeting_detail.delete}
                     </button>
                   )}
@@ -308,9 +325,15 @@ const BoardMeetings = () => {
           )}
 
           {deleteError && (
-            <p role="alert">Could not delete meeting: {deleteError}</p>
+            <p role="alert">
+              {t.meetings.status.delete_error_prefix} {deleteError}
+            </p>
           )}
-          {formError && <p role="alert">Could not save meeting: {formError}</p>}
+          {formError && (
+            <p role="alert">
+              {t.meetings.status.save_error_prefix} {formError}
+            </p>
+          )}
 
           {canAdd && !selectedMeeting && !showForm && (
             <button
